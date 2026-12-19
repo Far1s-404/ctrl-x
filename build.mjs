@@ -103,7 +103,7 @@ const C = {
     langAria: 'النسخة العربية',
     hero: {
       eyebrow: 'Software studio · Egypt · Arabic + English',
-      h1: ['Cut the noise.', 'Need software? Hit CTRL-X.'],
+      h1: ['Need software?', 'Hit CTRL-X'],
       h1red: 'CTRL-X',
       lede: 'Ctrl-X builds the website your customers land on, the system your team runs on, and the app in their pocket. Arabic and English, a fixed price agreed before we start, and the same person answering after launch.',
       cta1: 'Start a project',
@@ -325,7 +325,7 @@ const C = {
     langAria: 'English version',
     hero: {
       eyebrow: 'استوديو برمجيات · مصر · عربي وإنجليزي',
-      h1: ['اقطع الزيادة.', 'سوفتوير؟ دوس CTRL-X.'],
+      h1: ['سوفتوير؟', 'دوس CTRL-X'],
       h1red: 'CTRL-X',
       lede: 'Ctrl-X بيبني الموقع اللي عملاؤك بيوصلوا منه، والنظام اللي فريقك بيشتغل عليه، والتطبيق اللي في جيبهم. بالعربي والإنجليزي، بسعر ثابت بنتفق عليه قبل ما نبدأ، ونفس الشخص بيرد عليك بعد التشغيل.',
       cta1: 'ابدأ مشروعك',
@@ -822,13 +822,13 @@ function page(t) {
     <div class="wrap">
       <div class="hero-top">
         <h1 class="hero-h1" data-rv>${esc(t.hero.h1[0])}<br>${redWord(t.hero.h1[1], t.hero.h1red)}</h1>
+        <div class="hero-mark" aria-hidden="true"><span class="hero-logo"><span class="wm-txt">Ctrl</span>${xSvg('hero-logo-x', '', 'currentColor')}</span></div>
       </div>
       <div class="hero-foot" data-rv style="--i:1">
         <div class="hero-talk">
           <span class="hero-talk-lbl">${t.lang === 'en' ? "Let's talk" : 'تواصل معنا'}</span>
           <a href="mailto:${SITE.email}">${SITE.email}</a>
         </div>
-        <div class="hero-mark" aria-hidden="true">${xSvg('hero-x', '', 'var(--paper)')}</div>
       </div>
     </div>
   </section>
