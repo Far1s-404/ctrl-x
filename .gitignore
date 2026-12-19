@@ -6,3 +6,4 @@ patch-*.py
 cap-*.py
 measure*.py
 probe.py
+variants-*.py
