@@ -914,7 +914,6 @@ function page(t) {
     <span>© ${SITE.year} Ctrl-X · ${esc(t.footer.rights)}</span>
     <div class="footer-links">
       <a href="mailto:${SITE.email}">${SITE.email}</a>
-      <a href="${t.work.linkHref}" target="_blank" rel="noopener">ta2sema.com</a>
       <a href="${t.otherHref}" hreflang="${alt}">${t.lang === 'en' ? 'العربية' : 'English'}</a>
     </div>
   </div>
