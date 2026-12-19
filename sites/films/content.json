@@ -1,0 +1,169 @@
+{
+  "brand": {
+    "name": "Greek Films",
+    "tagline": "Weddings and proms, Egypt",
+    "since": 2019
+  },
+  "categories": [
+    "Weddings",
+    "Destination Weddings",
+    "Engagements",
+    "Proms"
+  ],
+  "films": [
+    {
+      "id": "f01",
+      "name": "Cairo",
+      "year": 2026,
+      "category": "Weddings",
+      "place": "Cairo",
+      "w": 960,
+      "h": 540,
+      "video": "media/v5/films/f01.mp4",
+      "small": "media/v5/films/f01-720.mp4",
+      "poster": "media/v5/films/f01-poster.jpg",
+      "thumb": "media/v5/films/f01-thumb.jpg"
+    },
+    {
+      "id": "f02",
+      "name": "Sahel",
+      "year": 2025,
+      "category": "Destination Weddings",
+      "place": "Sahel",
+      "w": 960,
+      "h": 540,
+      "video": "media/v5/films/f02.mp4",
+      "small": "media/v5/films/f02-720.mp4",
+      "poster": "media/v5/films/f02-poster.jpg",
+      "thumb": "media/v5/films/f02-thumb.jpg"
+    },
+    {
+      "id": "f03",
+      "name": "The Reception",
+      "year": 2024,
+      "category": "Weddings",
+      "place": "Cairo",
+      "w": 960,
+      "h": 540,
+      "video": "media/v5/films/f03.mp4",
+      "small": "media/v5/films/f03-720.mp4",
+      "poster": "media/v5/films/f03-poster.jpg",
+      "thumb": "media/v5/films/f03-thumb.jpg"
+    }
+  ],
+  "stills": [
+    {
+      "id": "p001",
+      "w": 1200,
+      "h": 800,
+      "caption": "The kosha",
+      "full": "media/v5/stills/p001-full.webp",
+      "mid": "media/v5/stills/p001-mid.webp",
+      "thumb": "media/v5/stills/p001-thumb.webp",
+      "thumb2x": "media/v5/stills/p001-thumb2x.webp"
+    },
+    {
+      "id": "p002",
+      "w": 1200,
+      "h": 800,
+      "caption": "Ballroom",
+      "full": "media/v5/stills/p002-full.webp",
+      "mid": "media/v5/stills/p002-mid.webp",
+      "thumb": "media/v5/stills/p002-thumb.webp",
+      "thumb2x": "media/v5/stills/p002-thumb2x.webp"
+    },
+    {
+      "id": "p003",
+      "w": 1200,
+      "h": 675,
+      "caption": "The hall",
+      "full": "media/v5/stills/p003-full.webp",
+      "mid": "media/v5/stills/p003-mid.webp",
+      "thumb": "media/v5/stills/p003-thumb.webp",
+      "thumb2x": "media/v5/stills/p003-thumb2x.webp"
+    },
+    {
+      "id": "p004",
+      "w": 1200,
+      "h": 800,
+      "caption": "Reception",
+      "full": "media/v5/stills/p004-full.webp",
+      "mid": "media/v5/stills/p004-mid.webp",
+      "thumb": "media/v5/stills/p004-thumb.webp",
+      "thumb2x": "media/v5/stills/p004-thumb2x.webp"
+    },
+    {
+      "id": "p005",
+      "w": 1200,
+      "h": 800,
+      "caption": "The table",
+      "full": "media/v5/stills/p005-full.webp",
+      "mid": "media/v5/stills/p005-mid.webp",
+      "thumb": "media/v5/stills/p005-thumb.webp",
+      "thumb2x": "media/v5/stills/p005-thumb2x.webp"
+    },
+    {
+      "id": "p006",
+      "w": 1000,
+      "h": 1498,
+      "caption": "Henna",
+      "full": "media/v5/stills/p006-full.webp",
+      "mid": "media/v5/stills/p006-mid.webp",
+      "thumb": "media/v5/stills/p006-thumb.webp",
+      "thumb2x": "media/v5/stills/p006-thumb2x.webp"
+    },
+    {
+      "id": "p007",
+      "w": 1000,
+      "h": 1500,
+      "caption": "The couple",
+      "full": "media/v5/stills/p007-full.webp",
+      "mid": "media/v5/stills/p007-mid.webp",
+      "thumb": "media/v5/stills/p007-thumb.webp",
+      "thumb2x": "media/v5/stills/p007-thumb2x.webp"
+    },
+    {
+      "id": "p008",
+      "w": 1200,
+      "h": 1500,
+      "caption": "The bride",
+      "full": "media/v5/stills/p008-full.webp",
+      "mid": "media/v5/stills/p008-mid.webp",
+      "thumb": "media/v5/stills/p008-thumb.webp",
+      "thumb2x": "media/v5/stills/p008-thumb2x.webp"
+    },
+    {
+      "id": "p009",
+      "w": 1000,
+      "h": 1500,
+      "caption": "The gown",
+      "full": "media/v5/stills/p009-full.webp",
+      "mid": "media/v5/stills/p009-mid.webp",
+      "thumb": "media/v5/stills/p009-thumb.webp",
+      "thumb2x": "media/v5/stills/p009-thumb2x.webp"
+    },
+    {
+      "id": "p010",
+      "w": 1200,
+      "h": 1799,
+      "caption": "Prom",
+      "full": "media/v5/stills/p010-full.webp",
+      "mid": "media/v5/stills/p010-mid.webp",
+      "thumb": "media/v5/stills/p010-thumb.webp",
+      "thumb2x": "media/v5/stills/p010-thumb2x.webp"
+    }
+  ],
+  "about": [
+    "Greek Films is a two-person studio in Cairo. We film weddings the way we would film a short film: on location, in the light that is already there, and mostly from a distance.",
+    "We started in <span class=\"accent\">2019</span> with a borrowed camera at a wedding in <span class=\"accent\">Alexandria</span> and have not really stopped since. Cairo, the North Coast, Siwa, Aswan, El Gouna, and a few ballrooms that are not on any map.",
+    "The work is quiet. No poses, no list of shots to get through, no asking you to look at each other and laugh. We arrive early, stay out of the way, and film what actually happens: your mother fixing your veil, the ten minutes before you walk in, your friends outside smoking.",
+    "Every film is cut by hand, in the order the day happened, and graded for the light it was shot in. Nothing is sped up, and nothing is set to a song that was not already playing.",
+    "We take twelve weddings a year. That is the number that lets us know your names before the day, and edit your film ourselves."
+  ],
+  "aboutSignature": "Cairo · since 2019",
+  "contact": {
+    "pitch": "Tell us the date and the place, and we will send two full films to watch before you decide.",
+    "email": "hello@ctrl-x.tech",
+    "thanks": "Opening your mail app with the message. If nothing opens, write to us at "
+  }
+}

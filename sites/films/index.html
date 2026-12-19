@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Greek Films — Wedding and prom films, Egypt</title>
+<meta name="description" content="Greek Films. Wedding and prom films shot across Egypt: Cairo, Sahel, Siwa, Aswan.">
+<meta name="theme-color" content="#ece7dd">
+<meta property="og:title" content="Greek Films — Wedding and prom films, Egypt">
+<meta property="og:description" content="Wedding and prom films shot across Egypt.">
+<meta property="og:image" content="media/v5/films/f01-poster.jpg">
+<link rel="icon" href="media/wordmark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- background film stack, one video per film, injected by app.js -->
+<div id="bg" aria-hidden="true"></div>
+<div id="veil" aria-hidden="true"></div>
+
+<header id="top">
+  <a class="mark" href="#/" aria-label="Greek Films, home"><span class="mark-txt">Greek Films</span>
+
+</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#/films">Films</a>
+    <a href="#/stills">Stills</a>
+    <a href="#/about">About</a>
+    <a href="#/contact">Contact</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</header>
+
+<!-- home: the rolling index -->
+<main id="home">
+  <div class="index" id="index" role="listbox" aria-label="Films" tabindex="0">
+    <ul id="indexList"></ul>
+  </div>
+</main>
+
+<!-- categories, bottom centre -->
+<div class="cats" id="cats" role="group" aria-label="Categories"></div>
+
+<!-- ============ overlays ============ -->
+
+<section class="ov paper" id="ov-films" data-route="films" aria-hidden="true" aria-label="Films">
+  <div class="ov-head">
+    <span class="ov-title">Films</span>
+    <button class="close" data-close aria-label="Close films">Close</button>
+  </div>
+  <div class="strip-wrap" id="stripWrap">
+    <div class="strip" id="strip"></div>
+  </div>
+  <span class="hint" id="stripHint">Drag</span>
+  <div class="bar"><i id="stripBar"></i></div>
+  <div class="ov-word" aria-hidden="true"><span class="mark-txt">Greek Films</span>
+
+</div>
+</section>
+
+<section class="ov paper" id="ov-stills" data-route="stills" aria-hidden="true" aria-label="Stills">
+  <div class="ov-head">
+    <span class="ov-title">Stills</span>
+    <button class="close" data-close aria-label="Close stills">Close</button>
+  </div>
+  <div class="sheet" id="sheet"></div>
+  
+</section>
+
+<section class="ov paper" id="ov-about" data-route="about" aria-hidden="true" aria-label="About">
+  <div class="ov-head">
+    <span class="ov-title">About</span>
+    <button class="close" data-close aria-label="Close about">Close</button>
+  </div>
+  <article class="col" id="aboutCol"></article>
+</section>
+
+<section class="ov paper" id="ov-contact" data-route="contact" aria-hidden="true" aria-label="Contact">
+  <div class="ov-head">
+    <span class="ov-title">Contact</span>
+    <button class="close" data-close aria-label="Close contact">Close</button>
+  </div>
+  <div class="col">
+    <p class="pitch" id="pitch"></p>
+    <form id="form" novalidate>
+      <div class="field"><input id="f-name" name="name" type="text" required placeholder=" " autocomplete="name"><label for="f-name">Your name</label></div>
+      <div class="field"><input id="f-email" name="email" type="email" required placeholder=" " autocomplete="email"><label for="f-email">Email</label></div>
+      <div class="field"><input id="f-phone" name="phone" type="tel" required placeholder=" " autocomplete="tel"><label for="f-phone">Phone</label></div>
+      <div class="field"><input id="f-date" name="date" type="date" required><label for="f-date" class="up">Wedding date</label></div>
+      <div class="field"><input id="f-venue" name="venue" type="text" placeholder=" "><label for="f-venue">Venue</label></div>
+      <div class="field"><textarea id="f-msg" name="message" rows="3" placeholder=" "></textarea><label for="f-msg">A few words</label></div>
+      <div class="send">
+        <button type="submit" class="btn">Send</button>
+        <span class="status" id="status" role="status"></span>
+      </div>
+    </form>
+    <div class="reach" id="reach"></div>
+    <div class="foot-mark" aria-hidden="true"><span class="mark-txt">Greek Films</span>
+
+</div>
+  </div>
+</section>
+
+<!-- full-screen film player -->
+<div id="player" aria-hidden="true">
+  <video id="playerVid" playsinline controls></video>
+  <div class="p-cap"><span id="pName"></span><span id="pPlace"></span></div>
+  <button class="close light" data-close aria-label="Close player">Close</button>
+</div>
+
+<!-- stills lightbox -->
+<div id="lightbox" aria-hidden="true">
+  <img id="lbImg" alt="">
+  <button class="lb-arrow lb-prev" data-lb="prev" aria-label="Previous photo">&#8249;</button>
+  <button class="lb-arrow lb-next" data-lb="next" aria-label="Next photo">&#8250;</button>
+  <div class="lb-num" id="lbNum"></div>
+  <button class="close light" data-close aria-label="Close image">Close</button>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
