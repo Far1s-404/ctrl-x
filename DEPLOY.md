@@ -42,3 +42,27 @@ deploys `main` again, so fix forward by pushing once the code is right.
   commit deploys. Read what broke in `/var/lib/ctrlx-pull/deploy.log`.
 - If `deploy.json` never catches up, check on the server:
   `systemctl status ctrlx-pull.timer` and `journalctl -u ctrlx-pull -n 20`.
+
+**The Arabic language control (server config, not in this repo)**
+
+The nav control on the English pages points at `/arabic/` (or
+`/arabic/contact/`). The variant is decided on the server from the country
+Cloudflare passes to the origin as `CF-IPCountry`, so nothing is guessed in the
+browser and no stored choice can pin it:
+
+    @arabic path_regexp arabic ^/arabic(/.*)?$
+    @arabicEg {
+        path_regexp arabic ^/arabic(/.*)?$
+        header CF-IPCountry EG
+    }
+    header @arabic Cache-Control "no-store"
+    redir @arabicEg /ar-eg{re.arabic.1} 302
+    redir @arabic /ar{re.arabic.1} 302
+
+That block lives in `/etc/caddy/Caddyfile` inside the `ctrl-x.tech` site block,
+between the `tls` line and `@api`. It is not deployed from here, so a rebuilt
+server has to get it by hand: add the block, then `caddy validate --config
+/etc/caddy/Caddyfile --adapter caddyfile` and `systemctl reload caddy`.
+
+Only `/arabic/*` is resolved this way. `/`, `/ar/` and `/ar-eg/` always serve
+what their URL says, and the footer links to each variant stay plain links.
