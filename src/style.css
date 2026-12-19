@@ -1127,57 +1127,6 @@ button {
   }
 }
 
-/* first-visit language suggestion (see app.js) */
-.lang-hint {
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: 90;
-  background: var(--paper);
-  color: var(--ink);
-  border-top: 1px solid rgba(11, 11, 12, 0.14);
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.18);
-}
-.lang-hint-in {
-  max-width: var(--max);
-  margin-inline: auto;
-  padding: 12px var(--pad);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-.lang-hint p {
-  margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-}
-.lang-hint-go {
-  color: var(--red);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  font-size: 0.9375rem;
-}
-.lang-hint-x {
-  margin-inline-start: auto;
-  background: none;
-  border: 0;
-  color: var(--ink);
-  font: inherit;
-  font-size: 1.375rem;
-  line-height: 1;
-  padding: 2px 8px;
-  cursor: pointer;
-  opacity: 0.6;
-}
-.lang-hint-x:hover {
-  opacity: 1;
-}
-html.lang-hint-on body {
-  padding-bottom: 68px;
-}
-
 /* ------------------------------------------------ reference qualities pass */
 .rd {
   color: var(--red);
