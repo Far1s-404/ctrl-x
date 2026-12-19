@@ -868,17 +868,12 @@ function page(t) {
   <section class="talk" id="contact">
     <div class="wrap">
       <div class="talk-panel" data-rv>
-        <h2>${redLast(t.hero.talk)}</h2>
+        <h2 class="talk-title">${redLast(t.hero.talk)}</h2>
         <p class="talk-line">${t.lang === 'en' ? 'One call, thirty minutes, no deck.' : 'مكالمة واحدة، تلاتين دقيقة، من غير عروض.'}</p>
         <a class="pill-btn pill-btn-solid pill-btn-wide" href="mailto:${SITE.email}">${SITE.email} <span class="arr" aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact">
-    <div class="wrap">
-      <h2 data-rv>${redLast(t.contact.title)}</h2>
-      <form class="form" id="form" data-email="${SITE.email}" data-ok="${esc(t.contact.sent)}" data-fail="${esc(t.contact.failed)}" data-sending="${esc(t.contact.sending)}" novalidate>
+        <hr class="talk-rule">
+        <h2 class="form-title">${redLast(t.contact.title)}</h2>
+        <form class="form" id="form" data-email="${SITE.email}" data-ok="${esc(t.contact.sent)}" data-fail="${esc(t.contact.failed)}" data-sending="${esc(t.contact.sending)}" novalidate>
         <div class="f-row">
           <label class="f">
             <input type="text" name="name" placeholder="${esc(t.contact.fields.name)}" autocomplete="name" required aria-label="${esc(t.contact.fields.name)}">
@@ -904,7 +899,7 @@ function page(t) {
         </div>
         <p class="f-sent mono" id="fsent" role="status" hidden></p>
       </form>
-      <p class="direct" data-rv>${esc(t.contact.direct)} <a href="mailto:${SITE.email}">${SITE.email}</a></p>
+      </div>
     </div>
   </section>
 </main>

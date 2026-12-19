@@ -867,26 +867,11 @@ button {
 }
 
 /* --------------------------------------------------------------- contact */
-.contact {
-  border-top: 1px solid var(--line-2);
-  padding-block: var(--sec);
-}
-.contact h2 {
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 600;
-  text-align: center;
-  max-width: 20ch;
-  margin: 0 auto clamp(28px, 4vw, 40px);
-}
-[dir='rtl'] .contact h2 {
-  line-height: 1.4;
-  letter-spacing: 0;
-}
+
 .form {
   display: grid;
   gap: 14px;
+  width: 100%;
   max-width: 640px;
   margin-inline: auto;
 }
@@ -1147,8 +1132,8 @@ button {
   }
 }
 [dir='rtl'] .sec-head h2,
-[dir='rtl'] .talk-panel h2,
-[dir='rtl'] .contact h2 {
+[dir='rtl'] .talk-panel .talk-title,
+[dir='rtl'] .talk-panel .form-title {
   letter-spacing: 0;
   line-height: 1.3;
 }
@@ -1286,14 +1271,34 @@ button {
     radial-gradient(80% 120% at 50% 0%, rgba(226, 75, 42, 0.16), rgba(226, 75, 42, 0) 62%),
     var(--ink-2);
 }
-.talk-panel h2 {
+.talk-panel .talk-title {
   font-size: clamp(2.5rem, 7vw, 5.5rem);
   line-height: 0.98;
   letter-spacing: -0.03em;
   font-weight: 600;
 }
-[dir='rtl'] .talk-panel h2 {
+[dir='rtl'] .talk-panel .talk-title {
   font-size: clamp(2.5rem, 7vw, 5rem);
+}
+/* hairline between the invite and the form, inside the one card */
+.talk-rule {
+  width: 100%;
+  height: 0;
+  border: 0;
+  border-top: 1px solid var(--line-2);
+  margin-block: clamp(10px, 2.4vw, 26px);
+}
+.talk-panel .form-title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  max-width: 24ch;
+  margin: 0 auto clamp(10px, 1.6vw, 18px);
+}
+[dir='rtl'] .talk-panel .form-title {
+  line-height: 1.4;
+  letter-spacing: 0;
 }
 .talk-line {
   color: var(--muted);
