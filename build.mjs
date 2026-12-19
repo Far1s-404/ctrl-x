@@ -93,7 +93,6 @@ const C = {
     title: 'Ctrl-X — websites, systems and apps for businesses in Egypt',
     desc: 'Ctrl-X is a software studio in Egypt. We build the website your customers land on, the system your team runs on, and the app in their pocket. Arabic and English, fixed price agreed before we start.',
     nav: [
-      ['/work/', 'Work'],
       ['/#services', 'Services'],
       ['/#process', 'Process'],
       ['/#faq', 'Questions'],
@@ -315,7 +314,6 @@ const C = {
     title: 'Ctrl-X — مواقع وأنظمة وتطبيقات للشركات في مصر',
     desc: 'Ctrl-X استوديو برمجيات في مصر. بنبني الموقع اللي عملاؤك بيوصلوا منه، والنظام اللي فريقك بيشتغل عليه، والتطبيق اللي في جيبهم. بالعربي والإنجليزي، بسعر ثابت بنتفق عليه قبل ما نبدأ.',
     nav: [
-      ['/ar/work/', 'الشغل'],
       ['/ar/#services', 'الخدمات'],
       ['/ar/#process', 'الخطوات'],
       ['/ar/#faq', 'أسئلة'],
@@ -822,7 +820,6 @@ function page(t) {
           <span class="hero-talk-lbl">${t.lang === 'en' ? "Let's talk" : 'تواصل معنا'}</span>
           <a href="mailto:${SITE.email}">${SITE.email}</a>
         </div>
-        <a class="scroll-pill" href="#work">${esc(t.hero.cta2)} <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </section>
@@ -836,16 +833,6 @@ function page(t) {
   <div class="band" dir="ltr" aria-hidden="true">
     <div class="band-track">${bandItems}</div>
   </div>
-
-  <section class="section" id="work">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 data-rv>${esc(t.homeWork.title)}</h2>
-      </div>
-      <p class="sec-intro" data-rv style="--i:1">${esc(t.homeWork.line)}</p>
-      <a class="pill-btn" href="${t.lang === 'en' ? '/work/' : '/ar/work/'}" data-rv style="--i:2">${esc(t.homeWork.cta)} <span class="arr" aria-hidden="true">↗</span></a>
-    </div>
-  </section>
 
   <section class="section" id="services">
     <div class="wrap">
@@ -1338,14 +1325,6 @@ fs.mkdirSync(path.join(DIST, 'contact'), { recursive: true });
 fs.mkdirSync(path.join(DIST, 'ar', 'contact'), { recursive: true });
 fs.writeFileSync(path.join(DIST, 'contact', 'index.html'), brandize(contactPage(C.en)));
 fs.writeFileSync(path.join(DIST, 'ar', 'contact', 'index.html'), brandize(contactPage(C.ar)));
-fs.mkdirSync(path.join(DIST, 'work'), { recursive: true });
-fs.mkdirSync(path.join(DIST, 'ar', 'work'), { recursive: true });
-fs.writeFileSync(path.join(DIST, 'work', 'index.html'), brandize(workPage(C.en)));
-fs.writeFileSync(path.join(DIST, 'ar', 'work', 'index.html'), brandize(workPage(C.ar)));
-fs.mkdirSync(path.join(DIST, 'work', 'ta2sema'), { recursive: true });
-fs.mkdirSync(path.join(DIST, 'ar', 'work', 'ta2sema'), { recursive: true });
-fs.writeFileSync(path.join(DIST, 'work', 'ta2sema', 'index.html'), brandize(casePage(C.en)));
-fs.writeFileSync(path.join(DIST, 'ar', 'work', 'ta2sema', 'index.html'), brandize(casePage(C.ar)));
 fs.writeFileSync(path.join(DIST, '404.html'), brandize(notFound(C.en)));
 fs.writeFileSync(path.join(DIST, 'ar', '404.html'), brandize(notFound(C.ar)));
 
@@ -1385,38 +1364,6 @@ fs.writeFileSync(
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}/"/>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>${SITE.url}/work/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE.url}/work/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="${SITE.url}/ar/work/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}/work/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>${SITE.url}/ar/work/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE.url}/work/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="${SITE.url}/ar/work/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}/work/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>${SITE.url}/work/ta2sema/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE.url}/work/ta2sema/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="${SITE.url}/ar/work/ta2sema/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}/work/ta2sema/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>${SITE.url}/ar/work/ta2sema/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE.url}/work/ta2sema/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="${SITE.url}/ar/work/ta2sema/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}/work/ta2sema/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>${SITE.url}/contact/</loc>
