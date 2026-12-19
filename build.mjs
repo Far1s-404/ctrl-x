@@ -125,9 +125,8 @@ const C = {
     services: {
       label: '02 / What we build',
       title: 'Why work with us?',
-      intro: "Not just another website. Not another off-the-shelf solution. 
-        We engineer digital products around your business — from the interface your customers use to the systems, infrastructure and technology powering everything behind it.",
-      items: [
+      intro: "Not just another website. Not another off-the-shelf solution."
+        items: [
         {
           n: '01',
           title: 'Websites',
