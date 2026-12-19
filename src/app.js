@@ -358,43 +358,29 @@
   /* language control ------------------------------------------------
      English is the landing page for everyone, inside and outside Egypt.
      Nothing redirects on load: /, /ar/ and /ar-eg/ always serve what
-     their URL says. The Arabic control in the nav resolves when it is
-     clicked: a visitor in Egypt who has never picked a variant gets
-     /ar-eg/, everyone else gets /ar/. The footer names the variants
-     outright, and whatever is picked is stored and wins from then on. */
+     their URL says. The Arabic control resolves on every click by where
+     the visitor is, and never by a stored choice: in Egypt it goes to
+     /ar-eg/, everywhere else to /ar/. That way an earlier visit that
+     saved a variant cannot pin the control to the wrong one. The footer
+     names both variants outright and those links are plain links. */
   (function () {
-    var KEY = 'ctrlx-lang';
-    var store = null;
-    try { store = window.localStorage; } catch (e) {}
-    var saved = null;
-    try { saved = store && store.getItem(KEY); } catch (e) {}
-
-    var remember = function (code) {
-      if (!code) return;
-      try { if (store) store.setItem(KEY, code); } catch (e) {}
-    };
-
     var egypt = false;
     try {
       if (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Cairo') egypt = true;
-    } catch (e) {}
-    try {
-      Array.prototype.forEach.call(
-        navigator.languages || [navigator.language || ''],
-        function (l) { if (/^ar(-eg)?$/i.test(String(l))) egypt = true; }
-      );
-    } catch (e) {}
+    } catch (e) {
+      try {
+        Array.prototype.forEach.call(
+          navigator.languages || [navigator.language || ''],
+          function (l) { if (/^ar-eg$/i.test(String(l))) egypt = true; }
+        );
+      } catch (e2) {}
+    }
 
     Array.prototype.forEach.call(doc.querySelectorAll('a.lang'), function (a) {
       a.addEventListener('click', function (e) {
-        if (a.getAttribute('hreflang') !== 'ar') {
-          remember('en');
-          return;
-        }
-        var variant = saved || (egypt ? 'ar-EG' : 'ar');
-        remember(variant);
+        if (a.getAttribute('hreflang') !== 'ar') return;
         var href = a.getAttribute('href') || '/ar/';
-        var next = variant === 'ar-EG'
+        var next = egypt
           ? href.replace(/^\/ar\//, '/ar-eg/')
           : href.replace(/^\/ar-eg\//, '/ar/');
         if (next !== href) {
@@ -403,15 +389,6 @@
         }
       });
     });
-
-    Array.prototype.forEach.call(
-      doc.querySelectorAll('.footer-links a[hreflang]'),
-      function (a) {
-        a.addEventListener('click', function () {
-          remember(a.getAttribute('hreflang'));
-        });
-      }
-    );
   })();
 
 })();
