@@ -363,9 +363,7 @@ button {
 }
 .hero-top {
   display: grid;
-  grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
-  gap: clamp(20px, 4vw, 48px);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr);
 }
 .hero-h1 {
   font-size: clamp(2rem, 9.1vw, 3.4rem);
@@ -380,23 +378,25 @@ button {
 [dir='rtl'] .hero-h1 {
   line-height: 1.16;
   letter-spacing: 0;
-  font-size: clamp(2.4rem, 12.5vw, 3.9rem);
+  font-size: clamp(2.4rem, 12vw, 3.9rem);
 }
 @media (min-width: 900px) {
   .hero-h1 {
     font-size: clamp(3rem, 6vw, 4.6rem);
   }
   [dir='rtl'] .hero-h1 {
-    font-size: clamp(3.2rem, 7.8vw, 6.3rem);
+    font-size: clamp(2.6rem, 6.7vw, 5.4rem);
   }
 }
 .hero-mark {
   display: grid;
   place-items: center;
-  padding-bottom: 6px;
+  justify-self: end;
+  align-self: end;
+  padding-bottom: 4px;
 }
 .hero-x {
-  width: min(100%, 260px);
+  width: min(100%, 118px);
   height: auto;
   color: var(--paper);
 }
@@ -1089,7 +1089,7 @@ button {
     --sec: 56px;
   }
   .hero-h1 {
-    font-size: clamp(2.4rem, 12.5vw, 3.4rem);
+    font-size: clamp(2.4rem, 12vw, 3.4rem);
   }
   .f-row {
     grid-template-columns: 1fr;
@@ -1140,7 +1140,7 @@ button {
 }
 @media (min-width: 900px) {
   [dir='rtl'] .hero-h1 {
-    font-size: clamp(3.2rem, 7.2vw, 5.9rem);
+    font-size: clamp(2.6rem, 6.7vw, 5.4rem);
   }
 }
 [dir='rtl'] .sec-head h2,

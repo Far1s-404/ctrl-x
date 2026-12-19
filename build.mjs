@@ -103,7 +103,8 @@ const C = {
     langAria: 'النسخة العربية',
     hero: {
       eyebrow: 'Software studio · Egypt · Arabic + English',
-      h1: ['Cut the noise.', 'Ship the software.'],
+      h1: ['Cut the noise.', 'Need software? Hit CTRL-X.'],
+      h1red: 'CTRL-X',
       lede: 'Ctrl-X builds the website your customers land on, the system your team runs on, and the app in their pocket. Arabic and English, a fixed price agreed before we start, and the same person answering after launch.',
       cta1: 'Start a project',
       cta2: 'See the work',
@@ -324,7 +325,8 @@ const C = {
     langAria: 'English version',
     hero: {
       eyebrow: 'استوديو برمجيات · مصر · عربي وإنجليزي',
-      h1: ['اقطع الزيادة.', 'وابنِ اللي ينفع.'],
+      h1: ['اقطع الزيادة.', 'سوفتوير؟ دوس CTRL-X.'],
+      h1red: 'CTRL-X',
       lede: 'Ctrl-X بيبني الموقع اللي عملاؤك بيوصلوا منه، والنظام اللي فريقك بيشتغل عليه، والتطبيق اللي في جيبهم. بالعربي والإنجليزي، بسعر ثابت بنتفق عليه قبل ما نبدأ، ونفس الشخص بيرد عليك بعد التشغيل.',
       cta1: 'ابدأ مشروعك',
       cta2: 'شوف الشغل',
@@ -673,6 +675,13 @@ function page(t) {
     const last = parts.pop();
     return esc(parts.join(' ')) + ' <em class="rd">' + esc(last) + '</em>';
   };
+  const redWord = (str, word) => {
+    const s = String(str);
+    const w = String(word || '');
+    const i = w ? s.indexOf(w) : -1;
+    if (i < 0) return esc(s);
+    return esc(s.slice(0, i)) + '<em class="rd">' + esc(w) + '</em>' + esc(s.slice(i + w.length));
+  };
 
   /* every word in its own span, for the scroll-linked statement.
      An optional phrase keeps a permanent accent colour while still
@@ -812,14 +821,14 @@ function page(t) {
   <section class="hero">
     <div class="wrap">
       <div class="hero-top">
-        <h1 class="hero-h1" data-rv>${esc(t.hero.h1[0])}<br>${redLast(t.hero.h1[1])}</h1>
-        <div class="hero-mark" aria-hidden="true">${xSvg('hero-x', '', 'var(--paper)')}</div>
+        <h1 class="hero-h1" data-rv>${esc(t.hero.h1[0])}<br>${redWord(t.hero.h1[1], t.hero.h1red)}</h1>
       </div>
       <div class="hero-foot" data-rv style="--i:1">
         <div class="hero-talk">
           <span class="hero-talk-lbl">${t.lang === 'en' ? "Let's talk" : 'تواصل معنا'}</span>
           <a href="mailto:${SITE.email}">${SITE.email}</a>
         </div>
+        <div class="hero-mark" aria-hidden="true">${xSvg('hero-x', '', 'var(--paper)')}</div>
       </div>
     </div>
   </section>
