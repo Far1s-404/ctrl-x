@@ -1061,6 +1061,11 @@ button {
     border-radius: 12px;
     font-size: 1rem;
   }
+  /* the open dropdown ends between the contact label and its email link, so
+     the link hangs under the panel with no label; hide the block while open */
+  html.menu-open .hero-talk {
+    visibility: hidden;
+  }
   .hero-top {
     grid-template-columns: minmax(0, 1fr);
     align-items: start;

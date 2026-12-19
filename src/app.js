@@ -23,17 +23,20 @@
     burger.addEventListener('click', function () {
       var open = links.classList.toggle('open');
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      html.classList.toggle('menu-open', open);
     });
     links.addEventListener('click', function (e) {
       if (e.target.tagName === 'A') {
         links.classList.remove('open');
         burger.setAttribute('aria-expanded', 'false');
+        html.classList.remove('menu-open');
       }
     });
     doc.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && links.classList.contains('open')) {
         links.classList.remove('open');
         burger.setAttribute('aria-expanded', 'false');
+        html.classList.remove('menu-open');
         burger.focus();
       }
     });
