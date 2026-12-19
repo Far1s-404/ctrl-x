@@ -1,8 +1,7 @@
 name: Deploy ctrl-x.tech
 
 # Every push to main rebuilds the site on the server and publishes it.
-# The server side lives at /usr/local/bin/ctrlx-deploy and is the only command
-# the deploy key is allowed to run.
+# Server side: /usr/local/bin/ctrlx-deploy, the only command the deploy key may run.
 
 on:
   push:
@@ -20,17 +19,19 @@ jobs:
   deploy:
     name: Build and publish
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Deploy over SSH
         env:
           DEPLOY_KEY: ${{ secrets.CTRLX_DEPLOY_KEY }}
         run: |
-          set -eu
+          set -u
           if [ -z "${DEPLOY_KEY:-}" ]; then
             echo "secret CTRLX_DEPLOY_KEY is not set" >&2
             exit 1
           fi
+          echo "runner egress: $(curl -s --max-time 10 https://api.ipify.org || echo unknown)"
+
           install -m 700 -d ~/.ssh
           printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
@@ -38,4 +39,18 @@ jobs:
           189.105.45.79 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC+MXanQHvqlOQTBpB/YQOLuxVq99M2+iNqG/woKaAEY
           KNOWN
           chmod 600 ~/.ssh/known_hosts
-          ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 ctrlxdeploy@189.105.45.79 deploy
+
+          # The path from GitHub's runners to this box drops SYNs now and then.
+          # Retry rather than fail a deploy on a single timeout.
+          for i in 1 2 3 4 5 6; do
+            echo "attempt $i"
+            if ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+                 -o ConnectTimeout=12 -o ServerAliveInterval=10 \
+                 ctrlxdeploy@189.105.45.79 deploy; then
+              echo "deploy ok on attempt $i"
+              exit 0
+            fi
+            [ "$i" = 6 ] || sleep 20
+          done
+          echo "all attempts failed to reach the server" >&2
+          exit 1
