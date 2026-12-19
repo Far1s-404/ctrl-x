@@ -1115,6 +1115,14 @@ button {
     font-size: clamp(3.2rem, 7.2vw, 5.9rem);
   }
 }
+/* the Egyptian headline is one phrase, and at the RTL display size it runs
+   past the 1000px column and breaks inside "سوفت وير"; a shade smaller keeps
+   it on one line at every desktop width */
+@media (min-width: 900px) {
+  html[lang='ar-EG'] .hero-h1 {
+    font-size: clamp(3.2rem, 6.7vw, 5.3rem);
+  }
+}
 [dir='rtl'] .sec-head h2,
 [dir='rtl'] .talk-panel .talk-title,
 [dir='rtl'] .talk-panel .form-title {
