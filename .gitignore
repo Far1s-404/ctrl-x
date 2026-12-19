@@ -1,3 +1,8 @@
 dist/
 node_modules/
 *.log
+# local build/capture scratch, not part of the site
+patch-*.py
+cap-*.py
+measure*.py
+probe.py
