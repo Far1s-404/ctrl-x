@@ -152,9 +152,9 @@ const C = {
           desc: 'A site that answers what a customer asks before they call: what you do, where you are, what it costs, how to book.',
           bullets: [
             'Company sites that open in under two seconds on a phone on 3G',
-            'Booking, ordering and online payment through Paymob or Fawry',
+            'Booking, ordering and online payment',
             'Arabic and English, right to left done properly, not flipped at the end',
-            'Set up so you show up when someone searches your name and your city',
+            'SEO & GEO Set up so you show up when someone searches your name and your city in search engines and AI overview',
           ],
         },
         {
@@ -376,9 +376,9 @@ const C = {
           desc: 'موقع بيجاوب على اللي العميل بيسأله قبل ما يتصل: بتعملوا إيه، فين، بكام، وإزاي يحجز.',
           bullets: [
             'مواقع شركات بتفتح في أقل من ثانيتين على موبايل بشبكة 3G',
-            'حجز وطلب ودفع أونلاين عن طريق Paymob أو فوري',
+            'حجز وطلب ودفع أونلاين ',
             'عربي وإنجليزي، والاتجاه من اليمين لليسار متظبط من الأول مش معكوس في الآخر',
-            'متظبط عشان تظهر لما حد يدوّر على اسمك واسم مدينتك',
+            'متظبطين عشان تظهر لما حد يدوّر على اسمك واسم مدينتك في محركات البحث و بحث الذكاء الاصطناعي seo & geo',
           ],
         },
         {
