@@ -524,31 +524,6 @@ button {
 
 
 /* ------------------------------------------------------------- hero foot */
-.hero-foot {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(22px, 4vw, 60px);
-  margin-top: clamp(28px, 4vw, 52px);
-  align-items: start;
-}
-.hero-talk {
-  display: grid;
-  gap: 3px;
-}
-.hero-talk-lbl {
-  font-size: 0.875rem;
-  color: var(--muted);
-}
-.hero-talk a {
-  font-size: 0.9375rem;
-  color: var(--paper);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.hero-talk a:hover {
-  color: var(--red);
-}
 .hero-lede {
   color: #cfcdc7;
   font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
@@ -568,10 +543,6 @@ button {
   overflow: hidden;
 }
 @media (max-width: 720px) {
-  .hero-foot {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
 }
 
 /* -------------------------------------------------------------- sections */

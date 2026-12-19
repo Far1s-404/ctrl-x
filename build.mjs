@@ -1135,12 +1135,6 @@ function page(t) {
       <div class="hero-top">
         <h1 class="hero-h1" data-rv>${esc(t.hero.h1[0])}<br>${esc(t.hero.h1[1])} <span class="hero-hit-mark" role="img" aria-label="Ctrl-X"><span class="wm-txt">Ctrl</span>${xSvg('hero-hit-x', '', 'currentColor')}</span></h1>
       </div>
-      <div class="hero-foot" data-rv style="--i:1">
-        <div class="hero-talk">
-          <span class="hero-talk-lbl">${t.lang === 'en' ? "Let's talk" : t.lang === 'ar-EG' ? 'كلّمنا' : 'تواصل معنا'}</span>
-          <a href="mailto:${mailtoHref(t.lang)}">${SITE.email}</a>
-        </div>
-      </div>
     </div>
   </section>
 
