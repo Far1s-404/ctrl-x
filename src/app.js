@@ -355,4 +355,73 @@
     });
   }
 
+  /* first-visit language suggestion ---------------------------------
+     The site has three locales. Nothing is redirected: /, /ar/ and
+     /ar-eg/ always serve what their URL says. A visitor who looks
+     Egyptian and has never chosen a language gets one dismissible line
+     offering the Egyptian version; any deliberate switch is remembered
+     and wins from then on. */
+  (function () {
+    var KEY = 'ctrlx-lang';
+    var lang = html.getAttribute('lang') || 'en';
+    var store = null;
+    try { store = window.localStorage; } catch (e) {}
+    var saved = null;
+    try { saved = store && store.getItem(KEY); } catch (e) {}
+
+    var remember = function (code) {
+      if (!code) return;
+      try { if (store) store.setItem(KEY, code); } catch (e) {}
+    };
+
+    /* every switcher on the page records the choice for good */
+    Array.prototype.forEach.call(
+      doc.querySelectorAll('a.lang, .footer-links a[hreflang]'),
+      function (a) {
+        a.addEventListener('click', function () {
+          remember(a.getAttribute('hreflang'));
+        });
+      }
+    );
+
+    if (saved || lang === 'ar-EG') return;
+
+    var egypt = false;
+    try {
+      if (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Cairo') egypt = true;
+    } catch (e) {}
+    try {
+      var langs = navigator.languages || [navigator.language || ''];
+      Array.prototype.forEach.call(langs, function (l) {
+        if (/^ar(-eg)?$/i.test(String(l))) egypt = true;
+      });
+    } catch (e) {}
+    if (!egypt) return;
+
+    var path = location.pathname.replace(/^\/ar(\/|$)/, '/');
+    var href = '/ar-eg' + (path === '/' ? '/' : path);
+    var ar = lang === 'ar';
+
+    var bar = doc.createElement('div');
+    bar.className = 'lang-hint';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', ar ? 'النسخة المصرية' : 'Egyptian Arabic version');
+    bar.innerHTML =
+      '<div class="lang-hint-in">' +
+        '<p>' + (ar ? 'الموقع متاح كمان بالعربي المصري.' : 'This site is also in Egyptian Arabic.') + '</p>' +
+        '<a class="lang-hint-go" href="' + href + '" hreflang="ar-EG" lang="ar-EG" dir="auto">' +
+          (ar ? 'افتح النسخة المصرية' : 'Open the Egyptian version') + '</a>' +
+        '<button type="button" class="lang-hint-x" aria-label="' + (ar ? 'إغلاق' : 'Close') + '">\u00d7</button>' +
+      '</div>';
+    doc.body.appendChild(bar);
+    html.classList.add('lang-hint-on');
+
+    bar.querySelector('.lang-hint-go').addEventListener('click', function () { remember('ar-EG'); });
+    bar.querySelector('.lang-hint-x').addEventListener('click', function () {
+      remember(lang);
+      html.classList.remove('lang-hint-on');
+      if (bar.parentNode) bar.parentNode.removeChild(bar);
+    });
+  })();
+
 })();

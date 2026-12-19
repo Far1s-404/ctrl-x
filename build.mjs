@@ -1,10 +1,12 @@
 // Ctrl-X studio site builder
-// Outputs static EN + AR pages into ./dist
+// Outputs English (/), standard Arabic (/ar/) and Egyptian Arabic (/ar-eg/).
+// The hosting layer can suggest /ar-eg/ to Egyptian visitors. Explicit links always win.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const ROOT = path.dirname(new URL(import.meta.url).pathname);
+import { fileURLToPath } from 'node:url';
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, 'dist');
 
 const SITE = {
@@ -20,10 +22,11 @@ const SITE = {
 const MAILTO_FIELDS = {
   en: ['Name', 'Business', 'Phone or WhatsApp', 'Website', 'What the business does'],
   ar: ['الاسم', 'اسم النشاط التجاري', 'رقم الهاتف أو واتساب', 'الموقع الإلكتروني', 'نبذة عن نشاط الشركة'],
+  'ar-EG': ['اسمك', 'اسم الشركة أو المشروع', 'رقم الموبايل أو الواتساب', 'لينك موقعك', 'بتشتغل في إيه؟'],
 };
-const MAILTO_SUBJECT = { en: 'New project', ar: 'مشروع جديد' };
+const MAILTO_SUBJECT = { en: 'New project', ar: 'مشروع جديد', 'ar-EG': 'مشروع جديد' };
 function mailtoHref(lang) {
-  const l = lang === 'ar' ? 'ar' : 'en';
+  const l = MAILTO_FIELDS[lang] ? lang : 'en';
   const body = MAILTO_FIELDS[l].map((f) => f + ':\r\n').join('');
   return SITE.email
     + '?subject=' + encodeURIComponent(MAILTO_SUBJECT[l])
@@ -87,12 +90,12 @@ function brandize(html) {
       return seg;
     }
     if (skip) return seg;
-    return seg.replace(/Ctrl-X/g, `<span class="brand" dir="ltr">Ctrl${BRAND_SVG}</span>`);
+    return seg.replace(/Ctrl-X|CTRL-X/g, `<span class="brand" dir="ltr">Ctrl${BRAND_SVG}</span>`);
   }).join('');
 }
 
 function wordmark(lang) {
-  return `<a class="wm" href="${lang === 'ar' ? '/ar/' : '/'}" aria-label="Ctrl-X">
+  return `<a class="wm" href="${lang === 'en' ? '/' : lang === 'ar-EG' ? '/ar-eg/' : '/ar/'}" aria-label="Ctrl-X">
         <span class="wm-txt">Ctrl</span>${xSvg('wm-x', '', 'currentColor', true)}
       </a>`;
 }
@@ -364,7 +367,7 @@ const C = {
     },
     services: {
       label: '02 / ما الذي نطوّره',
-      title: 'لماذا تختار CTRL-X؟',
+      title: 'لماذا تختار Ctrl-X؟',
       intro: [
         'لسنا بصدد إنشاء موقع آخر أو تقديم حل جاهز لا يراعي طبيعة عملك.',
         'نطوّر منتجات رقمية تُبنى حول احتياجات نشاطك؛ بدءًا من الواجهة التي يستخدمها عملاؤك، وصولًا إلى الأنظمة والبنية التقنية التي تدير أعمالك من خلف الكواليس.',
@@ -398,7 +401,7 @@ const C = {
           desc: 'تطبيقات iOS وAndroid متصلة بنظام واحد، بحيث تتزامن بيانات المكتب والفرق الميدانية.',
           bullets: [
             'تطبيقات للعملاء تشمل تسجيل الدخول والإشعارات والدفع داخل التطبيق',
-            'تطبيقات للمناديب والفنيين والفرق الميدانية',
+            'تطبيقات للمندوبين والفنيين والفرق الميدانية',
             'إدارة نشر التطبيقات على متجري Apple App Store وGoogle Play واستكمال متطلباتهما',
             'قاعدة برمجية مشتركة عندما يكون ذلك مناسبًا، وتطوير أصلي عندما تفرض الحاجة التقنية ذلك',
           ],
@@ -548,6 +551,229 @@ const C = {
       cta: 'العودة إلى الصفحة الرئيسية',
     },
   },
+  'ar-EG': {
+    lang: 'ar-EG',
+    dir: 'rtl',
+    other: 'en',
+    otherHref: '/',
+    title: 'Ctrl-X — مواقع وسيستمات وتطبيقات للشركات في مصر',
+    desc: 'في Ctrl-X بنعمل مواقع وسيستمات وتطبيقات موبايل تناسب شغلك. بنشتغل بالعربي والإنجليزي، وبنتفق معاك على السعر وميعاد التسليم قبل ما نبدأ.',
+    nav: [
+      ['/ar-eg/#services', 'خدماتنا'],
+      ['/ar-eg/#process', 'بنشتغل إزاي؟'],
+      ['/ar-eg/#faq', 'أسئلة متكررة'],
+      ['/ar-eg/contact/', 'كلّمنا'],
+    ],
+    navCta: 'ابدأ مشروعك',
+    langLabel: 'EN',
+    langAria: 'English version',
+    hero: {
+      eyebrow: 'برمجة للشركات في مصر · عربي وإنجليزي',
+      h1: ['محتاج سوفت وير؟', 'اضغط'],
+      lede: 'في Ctrl-X بنعملك موقع يعرّف الناس بشغلك، وسيستم ينظّم شغل فريقك، وتطبيق يخلّي خدماتك في إيد عملائك. بنشتغل بالعربي والإنجليزي، وبنتفق على السعر من الأول. وبعد التسليم بتفضل على تواصل مع نفس الفريق.',
+      cta1: 'ابدأ مشروعك',
+      cta2: 'شوف شغلنا',
+      intro: [
+        'في Ctrl-X بنعملك موقع يعرّف الناس بشغلك، وسيستم ينظّم شغل فريقك، وتطبيق يخلّي خدماتك في إيد عملائك.',
+        'بنصمّم كل شاشة بالعربي والإنجليزي من الأول، عشان كل حاجة تبقى في مكانها في اللغتين.',
+        'بنتفق على السعر قبل ما نبدأ، وبعد التسليم بتفضل على تواصل مع نفس الفريق.',
+      ],
+      talk: 'نتكلم؟',
+      trust: ['بنتفق على السعر من الأول', 'الدومين والكود ملكك', 'بتكلّم اللي شغّال على مشروعك مباشرة'],
+    },
+    ticker: ['مواقع', 'سيستمات للشركات', 'تطبيقات موبايل', 'عربي وإنجليزي', 'مصر'],
+    who: {
+      label: '01 / بنشتغل مع مين؟',
+      title: 'لسه بتتابع شغلك بين الدفتر والواتساب والإكسل؟',
+      body: 'سواء عندك عيادة أو مطعم أو مصنع، نقدر نجمعلك الحجوزات والطلبات والحسابات في مكان واحد. كده فريقك يعرف إيه اللي اتعمل وإيه اللي لسه فاضل من غير ما يدوّر في كل شات.',
+      chips: ['عيادات', 'مطاعم', 'جيمات', 'ورش ومصانع', 'محلات', 'مدارس', 'مكاتب عقارات', 'صالونات'],
+    },
+    services: {
+      label: '02 / خدماتنا',
+      title: 'ليه تشتغل مع Ctrl-X؟',
+      intro: [
+        'لو عميل حجز من موقعك، ليه حد من فريقك يكتب نفس الحجز تاني في الدفتر؟',
+        'بنربط الموقع أو التطبيق بالسيستم اللي فريقك بيشتغل عليه. أول ما العميل يحجز، الميعاد بيظهر عندك وبيتشال من المواعيد المتاحة.',
+      ],
+      items: [
+        {
+          n: '01',
+          title: 'مواقع',
+          desc: 'بتقدّم إيه؟ مكانك فين؟ والأسعار كام؟ عميلك يلاقي الإجابات ويحجز من الموقع من غير ما يستنى رد.',
+          bullets: [
+            'مواقع شركات بتفتح في أقل من ثانيتين على الموبايل حتى على شبكة 3G',
+            'العميل يقدر يحجز أو يطلب ويدفع أونلاين',
+            'بنصمّم الموقع من اليمين للشمال بالعربي، ومن الشمال لليمين بالإنجليزي',
+            'بنجهّز موقعك عشان الناس تلاقيك في نتائج البحث وإجابات أدوات الذكاء الاصطناعي',
+          ],
+        },
+        {
+          n: '02',
+          title: 'سيستمات للشركات',
+          desc: 'بدل ما تراجع الدفتر وشيت الإكسل وجروب الواتساب، تابع شغل اليوم كله من شاشة واحدة.',
+          bullets: [
+            'حجوزات وطلبات ومخزون وورديات وفواتير وبيانات عملاء في مكان واحد',
+            'لوحة تحكّم تقدر تتابع منها الشغل من موبايلك',
+            'بتحدّد كل واحد في الفريق يقدر يشوف إيه ويعدّل إيه',
+            'تقارير تقدر تنزّلها وتبعتها للمحاسب',
+          ],
+        },
+        {
+          n: '03',
+          title: 'تطبيقات موبايل',
+          desc: 'بنعمل تطبيقات للآيفون والأندرويد مرتبطة بنفس السيستم. لو المندوب سلّم طلب، فريق المكتب بيعرف في ساعتها.',
+          bullets: [
+            'عميلك يقدر يسجّل دخوله ويستقبل إشعارات ويدفع من التطبيق',
+            'تطبيقات للمندوبين والفنيين وفرق الشغل اللي بتنزل مواقع',
+            'بنتولّى إجراءات نشر التطبيق على App Store وGoogle Play',
+            'حسب احتياجات التطبيق، بنكتب كود واحد للنسختين أو بنطوّر كل نسخة لوحدها',
+          ],
+        },
+      ],
+    },
+    statement: 'في Ctrl-X بنعملك موقع يعرّف الناس بشغلك، وسيستم ينظّم شغل فريقك، وتطبيق يخلّي خدماتك في إيد عملائك.',
+    contactPage: {
+      title: 'محتاج نعملك إيه؟',
+      lede: 'احكيلنا في سطرين عن شغلك وإيه اللي محتاجه. اللي هيرد عليك هو اللي هيشتغل على مشروعك.',
+      chips: ['موقع', 'سيستم داخلي', 'تطبيق موبايل', 'حاجة تانية'],
+      chipsLabel: 'محتاج إيه؟',
+      fields: { name: 'اسمك', phone: 'رقم الموبايل أو الواتساب', email: 'إيميلك', business: 'اسم الشركة أو المشروع', message: 'بتشتغل في إيه؟ وإيه اللي تحب نعملهولك؟' },
+      submit: 'ابعت رسالتك',
+      sending: 'بنبعت رسالتك…',
+      sent: 'رسالتك وصلتنا. اللي هيشتغل على مشروعك هيتواصل معاك.',
+      failed: 'الرسالة ما اتبعتش. جرّب تاني.',
+      fallback: 'أو ابعتلنا على hello@ctrl-x.tech',
+      asideTitle: 'إيه اللي هيحصل بعدها؟',
+      aside: [
+        'اللي هيشتغل على مشروعك هيقرا رسالتك ويرد عليك.',
+        'هنتكلم نص ساعة عشان نفهم شغلك ونعرف إيه اللي محتاجه.',
+        'هنبعتلك عرض مكتوب فيه هننفّذ إيه، وهنسلّم إمتى، والتكلفة كام.',
+      ],
+      directLabel: 'أو ابعتلنا على الإيميل',
+    },
+    work: {
+      label: '03 / شغلنا',
+      tag: 'حجز ملاعب كورة وبادل في مصر · بالعربي والإنجليزي',
+      rows: [
+        ['موقع الحجز', 'اللاعب بيفتح صفحة الملعب من موبايله، وبيشوف المواعيد الفاضية والأسعار وشروط الحجز. بيختار الميعاد اللي يناسبه وبيحجز في كام خطوة، بالعربي من أول شاشة.'],
+        ['لوحة تحكّم الملعب', 'مدير الملعب بيظبط الأسعار والمواعيد، وبيتابع الحجوزات ويقفل أي وقت مش متاح، كله من مكان واحد.'],
+        ['عربي وإنجليزي', 'صمّمنا كل شاشة باللغتين من الأول، عشان اللاعب يقدر يحجز بنفس السهولة بالعربي أو بالإنجليزي.'],
+      ],
+      heading: 'شغلنا.',
+      kicker: 'شغّال دلوقتي',
+      title: 'تقسيمة لحجز ملاعب الكورة والبادل.',
+      body: 'عملنا تطبيق للاعبين على الآيفون والأندرويد، ولوحة تحكّم لمدير الملعب، ولوحة تانية لإدارة المنصة. التلاتة مرتبطين بنفس الـ API. كل ملعب ليه موقع بلينك خاص بيه، والمواعيد والأسعار هي نفسها اللي بتظهر في التطبيق. اللاعب يقدر يدفع بالكارت أو بالمحفظة الإلكترونية. المنصة شغّالة بالعربي والإنجليزي، وفيها إشعارات وفحص للصور أول ما تترفع.',
+      facts: [
+        ['3', 'واجهات مرتبطة بنفس الـ API'],
+        ['AR/EN', 'في كل شاشات المنصة'],
+        ['Live', 'شغّال دلوقتي'],
+        ['2026', 'سنة التصميم والبرمجة'],
+      ],
+      link: 'ta2sema.com',
+      linkHref: 'https://ta2sema.com',
+      case2: {
+        n: '02',
+        name: 'Greek Films',
+        tag: 'موقع لعرض أفلام الأفراح وحفلات التخرّج',
+        still: '/assets/media/work/greek-films.webp',
+        facts: [
+          ['معرض الأفلام', 'الفريق بيضيف كل فيلم جديد أول ما يخلص.', 'line'],
+          ['CMS', 'الفريق بيحدّث الموقع بنفسه'],
+        ],
+        rows: [
+          ['معرض الأفلام', 'أول ما تفتح الموقع بتلاقي قايمة الأفلام، ووراها مشهد شغّال على الشاشة كلها. تقدر تختار الفرح بالاسم والسنة.'],
+          ['الصور', 'معرض لصور من يوم الفرح مش موجودة في الفيلم، عشان تشوف المكان والتفاصيل قبل ما تتفرّج.'],
+          ['لوحة التحكّم', 'الفريق بيضيف الأفلام والصور ويرتّبها بنفسه من غير ما يغيّر سطر كود.'],
+        ],
+        link: 'ctrl-x.tech/films',
+        href: '/films/',
+      },
+      note: 'تقسيمة مشروعنا، وعشان كده نقدر نوريك الكود بتاعه.',
+      challengeTitle: 'التحدي',
+      challenge: 'إزاي نخلّي اللاعب يحجز بسهولة، ومدير الملعب يظبط جدول اليوم، وفريق الإدارة يتابع كل الملاعب من مكان واحد؟',
+      implTitle: 'عملنا إيه؟',
+      impl: 'ربطنا التطبيق واللوحتين بنفس الـ API. لكل ملعب موقع خاص بيه بيعرض نفس المواعيد والأسعار اللي في التطبيق. ضفنا الدفع بالكارت والمحفظة الإلكترونية، والإشعارات، وفحص الصور أول ما تترفع. وكل ده شغّال بالعربي والإنجليزي.',
+    },
+    homeWork: {
+      title: 'شغلنا.',
+      line: 'شوف إزاي عملنا منصة لحجز الملاعب وموقع لعرض أفلام الأفراح.',
+      cta: 'شوف شغلنا',
+    },
+    workPage: {
+      label: '02 / شغلنا',
+      title: 'مشاريع تقدر تجرّبها بنفسك.',
+      lede: 'شوف كل مشروع بيعمل إيه وإحنا اشتغلنا على إيه فيه. ومن اللينك تقدر تفتحه وتجرّبه بنفسك.',
+      back: 'ارجع للرئيسية',
+      selected: {
+        title: 'من شغلنا.',
+        items: [
+          ['ta2sema', 'منصة لحجز الملاعب فيها تطبيق للآيفون والأندرويد ولوحة تحكّم لمدير الملعب يتابع منها حجوزات اليوم.', [
+            ['/assets/media/work/ta2sema-play.webp', 'شاشة اللعب في تطبيق تقسيمة'],
+            ['/assets/media/work/ta2sema-profile.webp', 'صفحة حساب اللاعب في تطبيق تقسيمة'],
+          ], '/ar-eg/work/ta2sema/'],
+          ['Ulmira', 'مساعدين بالذكاء الاصطناعي بينفّذوا مهام محددة للشركات.', []],
+          ['RivalHistory', 'منصة بتساعدك تتابع المنافسين وتحلّل نشاطهم.', []],
+          ['Ordis', 'سيستم لتنظيم مواعيد التشغيل والإنتاج في المصانع.', []],
+        ],
+      },
+    },
+    process: {
+      label: '04 / بنشتغل إزاي؟',
+      title: 'من أول مكالمة لحد ما مشروعك يشتغل.',
+      intro: 'من الأول هتعرف هنسلّمك إيه، وإمتى، وبكام. وكل أسبوع هتجرّب بنفسك اللي خلصناه.',
+      steps: [
+        ['نص ساعة نحكي فيها عن شغلك', 'أول مكالمة ببلاش. بنسمع منك إيه اللي معطّل شغلك، ولو الموضوع يتحل من غير برمجة هنقولك.'],
+        ['بنتفق على التفاصيل والسعر', 'بنبعتلك عرض مكتوب فيه كل اللي هنعمله، وميعاد التسليم، والسعر النهائي. لما نتفق على التفاصيل بنبدأ الشغل.'],
+        ['بتجرّب اللي خلصناه كل أسبوع', 'كل أسبوع بنبعتلك لينك تجرّب منه اللي اشتغلنا عليه. لو عندك ملاحظات، بنعدّل أول بأول.'],
+        ['بنشغّل المشروع ونتابعه معاك', 'بنرفع المشروع على الدومين بتاعك، وبنتابع التشغيل حسب اتفاقنا. بناخد نسخ احتياطية بانتظام وبنتدخّل لو ظهرت مشكلة.'],
+      ],
+    },
+    faq: {
+      label: '05 / أسئلة متكررة',
+      title: 'إيه اللي تحب تعرفه قبل ما نبدأ؟',
+      items: [
+        ['الموقع هيتكلّف كام؟', 'على حسب محتاج الموقع يعمل إيه. قبل ما نبدأ بنبعتلك عرض سعر مكتوب، والسعر بيفضل ثابت إلا لو طلبت حاجة زيادة عن اللي اتفقنا عليه.'],
+        ['المشروع هياخد وقت قد إيه؟', 'الموقع اللي بيعرّف الناس بشركتك وخدماتك غالبًا بياخد كام أسبوع. السيستمات والتطبيقات بتاخد وقت أطول حسب تفاصيلها. هتلاقي ميعاد التسليم في عرض السعر.'],
+        ['الموقع والكود هيبقوا ملك مين؟', 'ملكك إنت. الدومين والكود والحسابات بتوعك من أول يوم، وتقدر تنقل المشروع لأي فريق تاني في أي وقت.'],
+        ['هتواصل مع مين طول المشروع؟', 'نفس الفريق اللي هتكلّمه في أول مكالمة هو اللي هيشتغل معاك لحد آخر تعديل. لو عندك سؤال أو ملاحظة، هتكلّمهم مباشرة.'],
+        ['وبعد التسليم؟', 'السعر بيشمل الإصلاحات اللي اتفقنا عليها بعد التسليم. بعدها تقدر تختار باقة شهرية للتشغيل والمتابعة، أو تطلب صيانة وقت ما تحتاجها.'],
+        ['عندي موقع، ينفع تطوّروه؟', 'أيوه. بنراجع الموقع الأول ونشوف إيه اللي محتاج يتظبط. ساعات كام تعديل يكفوا، وساعات بيكون أوفر نعمله من الأول. هنشرحلك السبب والتكلفة قبل ما تقرّر.'],
+      ],
+    },
+    contact: {
+      label: '06 / كلّمنا',
+      title: 'احكيلنا عن شغلك.',
+      lede: 'ابعتلنا فكرتك في سطرين، واللي هيشتغل على المشروع هيرد عليك بنفسه.',
+      fields: {
+        name: 'اسمك',
+        business: 'اسم الشركة أو المشروع',
+        phone: 'رقم الموبايل أو الواتساب',
+        need: 'محتاج إيه؟',
+        message: 'بتشتغل في إيه؟ وإيه اللي محتاجه؟',
+      },
+      options: ['موقع', 'سيستم داخلي', 'تطبيق موبايل', 'لسه مش محدّد'],
+      submit: 'ابعت رسالتك',
+      sending: 'بنبعت رسالتك…',
+      sent: 'رسالتك وصلتنا. اللي هيشتغل على مشروعك هيتواصل معاك.',
+      failed: 'الرسالة ما اتبعتش. جرّب تاني أو ابعتلنا على hello@ctrl-x.tech',
+      direct: 'أو ابعتلنا على الإيميل',
+      next: [
+        ['01', 'بتبعتلنا فكرتك في سطرين'],
+        ['02', 'اللي هيشتغل على المشروع بيرد عليك'],
+        ['03', 'بنتكلم نص ساعة عن شغلك'],
+        ['04', 'بنبعتلك التفاصيل والسعر مكتوبين'],
+      ],
+    },
+    footer: {
+      tagline: 'بنعمل مواقع وسيستمات وتطبيقات في مصر، بالعربي والإنجليزي.',
+      rights: 'كل الحقوق محفوظة.',
+    },
+    notfound: {
+      title: 'الصفحة دي مش موجودة.',
+      body: 'ممكن اللينك يكون اتغيّر. ارجع للرئيسية وشوف خدماتنا أو كلّمنا.',
+      cta: 'ارجع للرئيسية',
+    },
+  },
 };
 
 /* ------------------------------------------------------------------ */
@@ -642,7 +868,7 @@ const CASE = {
         ['يستعرض اللاعب المواعيد', 'يفتح التطبيق ويختار الملعب، ثم يطّلع على الساعات المتاحة اليوم وفي الأيام التالية.'],
         ['يؤكد الحجز', 'يختار الموعد المناسب ويؤكد الحجز وفق الشروط والمبلغ المقدم الذي يحدده الملعب.'],
         ['يتلقى الملعب الحجز', 'يظهر الحجز في لوحة تحكم المدير مرتبطًا بالملعب والموعد المحددين، دون الحاجة إلى تسجيله مرة أخرى.'],
-        ['تتحدّث صفحة الملعب', 'تُحدّث الصفحة العامة حالة الموعد تلقائيًا، لأنها تعتمد على بيانات الحجوزات نفسها.'],
+        ['تُحدَّث صفحة الملعب', 'تُحدّث الصفحة العامة حالة الموعد تلقائيًا، لأنها تعتمد على بيانات الحجوزات نفسها.'],
         ['تكتمل الفرق', 'يمكن للاعب المنفرد الانضمام إلى مباراة مفتوحة، ثم يُوزّع اللاعبون على فريقين متوازنين.'],
       ],
     },
@@ -660,7 +886,80 @@ const CASE = {
     venueShot: '/assets/media/work/ta2sema-venue-ar.webp',
     slotsShot: '/assets/media/work/ta2sema-slots-ar.webp',
   },
+  'ar-EG': {
+    label: '01 / شغلنا / تقسيمة',
+    docTitle: 'تقسيمة لحجز الملاعب في المنصورة',
+    title: 'احجز ملعبك في المنصورة من موبايلك.',
+    lede: 'تقسيمة مشروع من شغلنا. عملنا تطبيق للعيبة على الآيفون والأندرويد، ولوحة تحكّم لمدير الملعب يتابع منها حجوزات اليوم، وصفحة لكل ملعب بلينك خاص بيه.',
+    back: 'كل شغلنا',
+    facts: [
+      ['شغّال دلوقتي', 'في المنصورة'],
+      ['iOS + Android', 'تطبيق اللعيبة'],
+      ['AR / EN', 'في كل شاشات المنصة'],
+      ['API واحد', 'بيربط التطبيق ولوحات التحكّم وصفحات الملاعب'],
+    ],
+    problem: {
+      title: 'المشكلة كانت فين؟',
+      body: 'عشان تلاقي ملعب فاضي في المنصورة يوم الخميس بالليل، ممكن تكلّم كذا ملعب وتستنى الرد على واتساب. وفي الملعب نفسه، حجز مكتوب في الدفتر وحجز تاني في الشات. وساعتها وارد نفس الساعة تتحجز مرتين.',
+    },
+    built: {
+      title: 'عملنا إيه؟',
+      items: [
+        ['تطبيق اللعيبة', 'من موبايلك بتشوف الملاعب والمواعيد الفاضية والأسعار وشروط الحجز، وبتحجز في كام خطوة. التطبيق شغّال على الآيفون والأندرويد، وبالعربي من أول شاشة.'],
+        ['لوحة تحكّم الملعب', 'مدير الملعب بيظبط المواعيد والأسعار، وبيتابع الحجوزات ويقفّل أي وقت مش متاح.'],
+        ['لوحة إدارة المنصة', 'فريق الإدارة بيتابع الملاعب والرياضات والموظفين، وبيحدّد صلاحيات كل واحد ويراجع مين عمل إيه وإمتى.'],
+        ['ماتشات مفتوحة', 'لو عايز تلعب ومش معاك فريق، تقدر تدخل ماتش مفتوح. تقسيمة بتوزّع اللعيبة على فريقين متوازنين.'],
+        ['صفحة لكل ملعب', 'كل ملعب ليه لينك خاص بيه. الصفحة بتعرض نفس الأسعار والمواعيد اللي في التطبيق.'],
+      ],
+    },
+    day: {
+      title: 'بتحجز إزاي؟',
+      steps: [
+        ['اختار الملعب', 'افتح التطبيق واختار الملعب اللي يناسبك وشوف المواعيد الفاضية النهارده والأيام الجاية.'],
+        ['أكّد حجزك', 'اختار الميعاد، وراجع شروط الملعب وادفع العربون لو مطلوب، وبعدها أكّد الحجز.'],
+        ['الحجز بيوصل للملعب', 'المدير بيشوف اسم الملعب والميعاد في لوحة التحكّم من غير ما يضطر يسجّل الحجز تاني.'],
+        ['الميعاد بيتشال من المواعيد الفاضية', 'أول ما الحجز يتأكّد، الميعاد بيظهر محجوز على صفحة الملعب كمان، عشان الصفحة والتطبيق بياخدوا بياناتهم من نفس المكان.'],
+        ['معندكش فريق؟', 'انضم لماتش مفتوح، وتقسيمة هتوزّع اللعيبة على فريقين متوازنين.'],
+      ],
+    },
+    status: {
+      title: 'تقسيمة شغّالة فين؟',
+      body: 'تقدر تحجز في المنصورة من خلال ta2sema.com. ولو عايز تحجز في ملعب الأبطال، افتح صفحته على champions.ta2sema.com',
+    },
+    shots: {
+      venue: 'صفحة الملعب وفيها المواعيد الفاضية للحجز النهارده.',
+      slots: 'المواعيد الفاضية وسعر الحجز في كل ملعب.',
+      app: 'شاشة اختيار الملعب والميعاد في تطبيق تقسيمة.',
+      profile: 'حساب اللاعب والمحفظة والحجوزات اللي فاتت.',
+    },
+    links: [['ta2sema.com', 'https://ta2sema.com'], ['champions.ta2sema.com', 'https://champions.ta2sema.com/']],
+    venueShot: '/assets/media/work/ta2sema-venue-ar.webp',
+    slotsShot: '/assets/media/work/ta2sema-slots-ar.webp',
+  },
 };
+
+const languages = { en: '/', ar: '/ar/', 'ar-EG': '/ar-eg/' };
+const labels = { en: 'English', ar: 'الفصحى', 'ar-EG': 'مصري' };
+function linksFor(route) {
+  return Object.entries({...languages, 'x-default':'/'}).map(([lang, base]) =>
+    'rel="alternate" hreflang="' + lang + '" href="' + SITE.url + base + route + '"');
+}
+function languageLinks(lang, route) {
+  return Object.entries(languages).filter(([code]) => code !== lang)
+    .map(([code, base]) => '<a lang="' + code + '" dir="auto" hreflang="' + code + '" href="' + base + route + '">' + labels[code] + '</a>')
+    .join('\n      ');
+}
+function localizedPage(t, route, render) {
+  const current = languages[t.lang] + route;
+  const switchTo = t.lang === 'en' ? 'ar' : 'en';
+  const alternate = linksFor(route).map(attrs => '<link ' + attrs + '>').join('\n');
+  return brandize(render(t)
+    .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n/g, '')
+    .replace(/<link rel="canonical" [^>]*>/, '<link rel="canonical" href="' + SITE.url + current + '">\n' + alternate)
+    .replace(/<meta property="og:url" [^>]*>/, '<meta property="og:url" content="' + SITE.url + current + '">')
+    .replace(/<a class="lang" href="[^"]*"/, '<a class="lang" href="' + languages[switchTo] + route + '"')
+    .replace(/(<div class="footer-links">[\s\S]*?<\/a>\s*)<a [^>]+hreflang=[^>]+>[^<]+<\/a>/, (_, before) => before + languageLinks(t.lang, route)));
+}
 
 function page(t) {
   const alt = t.lang === 'en' ? 'ar' : 'en';
@@ -813,7 +1112,7 @@ function page(t) {
   })}</script>
 </head>
 <body>
-<a class="skip" href="#main">${t.lang === 'en' ? 'Skip to content' : 'تخطَّ إلى المحتوى'}</a>
+<a class="skip" href="#main">${t.lang === 'en' ? 'Skip to content' : t.lang === 'ar-EG' ? 'روح للمحتوى' : 'تخطَّ إلى المحتوى'}</a>
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
@@ -838,7 +1137,7 @@ function page(t) {
       </div>
       <div class="hero-foot" data-rv style="--i:1">
         <div class="hero-talk">
-          <span class="hero-talk-lbl">${t.lang === 'en' ? "Let's talk" : 'تواصل معنا'}</span>
+          <span class="hero-talk-lbl">${t.lang === 'en' ? "Let's talk" : t.lang === 'ar-EG' ? 'كلّمنا' : 'تواصل معنا'}</span>
           <a href="mailto:${mailtoHref(t.lang)}">${SITE.email}</a>
         </div>
       </div>
@@ -891,7 +1190,7 @@ function page(t) {
     <div class="wrap">
       <div class="talk-panel" data-rv>
         <h2 class="talk-title">${redLast(t.hero.talk)}</h2>
-        <p class="talk-line">${t.lang === 'en' ? 'One call, thirty minutes, no deck.' : 'مكالمة واحدة لمدة 30 دقيقة، دون عروض مبيعات.'}</p>
+        <p class="talk-line">${t.lang === 'en' ? 'One call, thirty minutes, no deck.' : t.lang === 'ar-EG' ? 'نص ساعة نتكلم فيها عن شغلك ونشوف نقدر نساعدك إزاي.' : 'مكالمة واحدة لمدة 30 دقيقة، دون عروض مبيعات.'}</p>
         <a class="pill-btn pill-btn-solid pill-btn-wide" href="mailto:${mailtoHref(t.lang)}">${SITE.email} <span class="arr" aria-hidden="true">↗</span></a>
         <hr class="talk-rule">
         <h2 class="form-title">${redLast(t.contact.title)}</h2>
@@ -1120,7 +1419,7 @@ function casePage(t) {
 
 <main id="main" class="casepage">
   <div class="wrap">
-    <p class="cp-back"><a href="${t.lang === 'en' ? '/work/' : '/ar/work/'}"><span aria-hidden="true">←</span> ${esc(c.back)}</a></p>
+    <p class="cp-back"><a href="${languages[t.lang] + 'work/'}"><span aria-hidden="true">←</span> ${esc(c.back)}</a></p>
 
     <div class="casepage-head">
       <p class="label mono">${esc(c.label)}</p>
@@ -1204,10 +1503,10 @@ function notFound(t) {
 </head>
 <body class="nf-body">
 <div class="nf">
-  <a class="wm" href="${t.lang === 'ar' ? '/ar/' : '/'}" aria-label="Ctrl-X"><span class="wm-txt">Ctrl</span>${xSvg('wm-x', '', 'currentColor', true)}</a>
+  <a class="wm" href="${t.lang === 'en' ? '/' : t.lang === 'ar-EG' ? '/ar-eg/' : '/ar/'}" aria-label="Ctrl-X"><span class="wm-txt">Ctrl</span>${xSvg('wm-x', '', 'currentColor', true)}</a>
   <h1>${esc(t.notfound.title)}</h1>
   <p>${esc(t.notfound.body)}</p>
-  <a class="btn" href="${t.lang === 'ar' ? '/ar/' : '/'}">${esc(t.notfound.cta)}</a>
+  <a class="btn" href="${t.lang === 'en' ? '/' : t.lang === 'ar-EG' ? '/ar-eg/' : '/ar/'}">${esc(t.notfound.cta)}</a>
 </div>
 </body>
 </html>
@@ -1334,14 +1633,16 @@ fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'ar'), { recursive: true });
 fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
 
-fs.writeFileSync(path.join(DIST, 'index.html'), brandize(page(C.en)));
-fs.writeFileSync(path.join(DIST, 'ar', 'index.html'), brandize(page(C.ar)));
-fs.mkdirSync(path.join(DIST, 'contact'), { recursive: true });
-fs.mkdirSync(path.join(DIST, 'ar', 'contact'), { recursive: true });
-fs.writeFileSync(path.join(DIST, 'contact', 'index.html'), brandize(contactPage(C.en)));
-fs.writeFileSync(path.join(DIST, 'ar', 'contact', 'index.html'), brandize(contactPage(C.ar)));
-fs.writeFileSync(path.join(DIST, '404.html'), brandize(notFound(C.en)));
-fs.writeFileSync(path.join(DIST, 'ar', '404.html'), brandize(notFound(C.ar)));
+const routes = { '': page, 'contact/': contactPage };
+for (const [lang, base] of Object.entries(languages)) {
+  const dir = path.join(DIST, base.slice(1));
+  for (const [route, render] of Object.entries(routes)) {
+    const target = path.join(dir, route);
+    fs.mkdirSync(target, { recursive: true });
+    fs.writeFileSync(path.join(target, 'index.html'), localizedPage(C[lang], route, render));
+  }
+  fs.writeFileSync(path.join(dir, '404.html'), brandize(notFound(C[lang])));
+}
 
 copyDir(path.join(ROOT, 'src', 'fonts'), path.join(DIST, 'assets', 'fonts'));
 if (fs.existsSync(path.join(ROOT, 'src', 'media'))) copyDir(path.join(ROOT, 'src', 'media'), path.join(DIST, 'assets', 'media'));
@@ -1367,45 +1668,21 @@ for (const f of ['favicon.ico', 'favicon-32.png', 'favicon-48.png', 'favicon-96.
 }
 
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
-
-fs.writeFileSync(
-  path.join(DIST, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url>
-    <loc>${SITE.url}/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE.url}/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="${SITE.url}/ar/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}/"/>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>${SITE.url}/contact/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE.url}/contact/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="${SITE.url}/ar/contact/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}/contact/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>${SITE.url}/ar/contact/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE.url}/contact/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="${SITE.url}/ar/contact/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}/contact/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>${SITE.url}/ar/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE.url}/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="${SITE.url}/ar/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE.url}/"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-</urlset>
-`
+const urlEntries = Object.keys(routes).flatMap(route =>
+  Object.values(languages).map(base => [
+    '  <url>',
+    '    <loc>' + SITE.url + base + route + '</loc>',
+    ...linksFor(route).map(attrs => '    <xhtml:link ' + attrs + '/>'),
+    '    <changefreq>monthly</changefreq>',
+    '    <priority>' + (route ? '0.8' : '1.0') + '</priority>',
+    '  </url>'
+  ].join('\n'))
 );
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  ...urlEntries,
+  '</urlset>', ''
+].join('\n'));
 
 console.log('built', fs.readdirSync(DIST).join(', '));
