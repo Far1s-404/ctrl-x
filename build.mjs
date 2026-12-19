@@ -14,6 +14,22 @@ const SITE = {
   year: new Date().getFullYear(),
 };
 
+/* Every hello@ link opens a message that already asks for the five details
+   the form asks for, so a reply is never a blank email. One field per line,
+   CRLF-encoded (%0D%0A) so the breaks survive Gmail, Apple Mail and Outlook. */
+const MAILTO_FIELDS = {
+  en: ['Name', 'Business', 'Phone or WhatsApp', 'Website', 'What the business does'],
+  ar: ['الاسم', 'اسم الشركة', 'الموبايل أو واتساب', 'الموقع الإلكتروني', 'الشركة بتعمل إيه'],
+};
+const MAILTO_SUBJECT = { en: 'New project', ar: 'مشروع جديد' };
+function mailtoHref(lang) {
+  const l = lang === 'ar' ? 'ar' : 'en';
+  const body = MAILTO_FIELDS[l].map((f) => f + ':\r\n').join('');
+  return SITE.email
+    + '?subject=' + encodeURIComponent(MAILTO_SUBJECT[l])
+    + '&body=' + encodeURIComponent(body);
+}
+
 /* cache-busting stamp for css/js, so the CDN edge never serves an old build */
 const VER = (() => {
   try {
@@ -817,7 +833,7 @@ function page(t) {
       <div class="hero-foot" data-rv style="--i:1">
         <div class="hero-talk">
           <span class="hero-talk-lbl">${t.lang === 'en' ? "Let's talk" : 'تواصل معنا'}</span>
-          <a href="mailto:${SITE.email}">${SITE.email}</a>
+          <a href="mailto:${mailtoHref(t.lang)}">${SITE.email}</a>
         </div>
       </div>
     </div>
@@ -870,10 +886,10 @@ function page(t) {
       <div class="talk-panel" data-rv>
         <h2 class="talk-title">${redLast(t.hero.talk)}</h2>
         <p class="talk-line">${t.lang === 'en' ? 'One call, thirty minutes, no deck.' : 'مكالمة واحدة، تلاتين دقيقة، من غير عروض.'}</p>
-        <a class="pill-btn pill-btn-solid pill-btn-wide" href="mailto:${SITE.email}">${SITE.email} <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="pill-btn pill-btn-solid pill-btn-wide" href="mailto:${mailtoHref(t.lang)}">${SITE.email} <span class="arr" aria-hidden="true">↗</span></a>
         <hr class="talk-rule">
         <h2 class="form-title">${redLast(t.contact.title)}</h2>
-        <form class="form" id="form" data-email="${SITE.email}" data-ok="${esc(t.contact.sent)}" data-fail="${esc(t.contact.failed)}" data-sending="${esc(t.contact.sending)}" novalidate>
+        <form class="form" id="form" data-email="${SITE.email}" data-mailto="mailto:${mailtoHref(t.lang)}" data-ok="${esc(t.contact.sent)}" data-fail="${esc(t.contact.failed)}" data-sending="${esc(t.contact.sending)}" novalidate>
         <div class="f-row">
           <label class="f">
             <input type="text" name="name" placeholder="${esc(t.contact.fields.name)}" autocomplete="name" required aria-label="${esc(t.contact.fields.name)}">
@@ -908,7 +924,7 @@ function page(t) {
   <div class="wrap footer-in">
     <span>© ${SITE.year} Ctrl-X · ${esc(t.footer.rights)}</span>
     <div class="footer-links">
-      <a href="mailto:${SITE.email}">${SITE.email}</a>
+      <a href="mailto:${mailtoHref(t.lang)}">${SITE.email}</a>
       <a href="${t.otherHref}" hreflang="${alt}">${t.lang === 'en' ? 'العربية' : 'English'}</a>
     </div>
   </div>
@@ -1036,7 +1052,7 @@ function workPage(t) {
   <div class="wrap footer-in">
     <span>© ${SITE.year} Ctrl-X · ${esc(t.footer.rights)}</span>
     <div class="footer-links">
-      <a href="mailto:${SITE.email}">${SITE.email}</a>
+      <a href="mailto:${mailtoHref(t.lang)}">${SITE.email}</a>
       <a href="${t.otherHref.replace(/\/$/, '')}/work/" hreflang="${alt}">${t.lang === 'en' ? 'العربية' : 'English'}</a>
     </div>
   </div>
@@ -1156,7 +1172,7 @@ function casePage(t) {
   <div class="wrap footer-in">
     <span>© ${SITE.year} Ctrl-X · ${esc(t.footer.rights)}</span>
     <div class="footer-links">
-      <a href="mailto:${SITE.email}">${SITE.email}</a>
+      <a href="mailto:${mailtoHref(t.lang)}">${SITE.email}</a>
       <a href="${altBase}" hreflang="${alt}">${t.lang === 'en' ? 'العربية' : 'English'}</a>
     </div>
   </div>
@@ -1247,7 +1263,7 @@ function contactPage(t) {
     </div>
 
     <div class="cp-grid">
-      <form class="cp-form" id="cform" data-ok="${esc(cp.sent)}" data-fail="${esc(cp.failed)}" data-sending="${esc(cp.sending)}" data-fallback="${esc(cp.fallback)}" data-email="${SITE.email}" novalidate>
+      <form class="cp-form" id="cform" data-mailto="mailto:${mailtoHref(t.lang)}" data-ok="${esc(cp.sent)}" data-fail="${esc(cp.failed)}" data-sending="${esc(cp.sending)}" data-fallback="${esc(cp.fallback)}" data-email="${SITE.email}" novalidate>
         <fieldset class="cp-chips">
           <legend>${esc(cp.chipsLabel)}</legend>
             ${chips}
@@ -1273,7 +1289,7 @@ function contactPage(t) {
         </ol>
         <div class="cp-direct">
           <span class="mono">${esc(cp.directLabel)}</span>
-          <a href="mailto:${SITE.email}">${SITE.email}</a>
+          <a href="mailto:${mailtoHref(t.lang)}">${SITE.email}</a>
         </div>
       </aside>
     </div>
@@ -1284,7 +1300,7 @@ function contactPage(t) {
   <div class="wrap footer-in">
     <span>© ${SITE.year} Ctrl-X · ${esc(t.footer.rights)}</span>
     <div class="footer-links">
-      <a href="mailto:${SITE.email}">${SITE.email}</a>
+      <a href="mailto:${mailtoHref(t.lang)}">${SITE.email}</a>
       <a href="${t.otherHref}" hreflang="${alt}">${t.lang === 'en' ? 'العربية' : 'English'}</a>
     </div>
   </div>

@@ -254,7 +254,7 @@
       cstatus.textContent = msg;
       if (link) {
         var a = doc.createElement('a');
-        a.href = 'mailto:' + cmail;
+        a.href = cform.getAttribute('data-mailto') || ('mailto:' + cmail);
         a.textContent = ' ' + cmail;
         cstatus.appendChild(a);
       }
