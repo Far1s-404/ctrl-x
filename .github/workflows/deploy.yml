@@ -1,0 +1,41 @@
+name: Deploy ctrl-x.tech
+
+# Every push to main rebuilds the site on the server and publishes it.
+# The server side lives at /usr/local/bin/ctrlx-deploy and is the only command
+# the deploy key is allowed to run.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-ctrl-x
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Deploy over SSH
+        env:
+          DEPLOY_KEY: ${{ secrets.CTRLX_DEPLOY_KEY }}
+        run: |
+          set -eu
+          if [ -z "${DEPLOY_KEY:-}" ]; then
+            echo "secret CTRLX_DEPLOY_KEY is not set" >&2
+            exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          cat >> ~/.ssh/known_hosts <<'KNOWN'
+          189.105.45.79 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC+MXanQHvqlOQTBpB/YQOLuxVq99M2+iNqG/woKaAEY
+          KNOWN
+          chmod 600 ~/.ssh/known_hosts
+          ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 ctrlxdeploy@189.105.45.79 deploy
