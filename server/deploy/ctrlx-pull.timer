@@ -1,0 +1,11 @@
+[Unit]
+Description=Check ctrl-x.tech main every minute
+
+[Timer]
+OnBootSec=60s
+OnUnitActiveSec=60s
+AccuracySec=5s
+Unit=ctrlx-pull.service
+
+[Install]
+WantedBy=timers.target

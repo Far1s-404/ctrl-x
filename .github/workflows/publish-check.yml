@@ -1,0 +1,47 @@
+name: Publish check
+
+# Publishing does not happen here.
+#
+# The server checks origin/main every minute (systemd timer ctrlx-pull.timer on the
+# VPS) and rebuilds itself when it changed. Nothing connects in from GitHub.
+# This workflow only confirms that ctrl-x.tech is serving the commit that was just
+# pushed, so a push still gets a green tick, and a dead timer shows up as red.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-check
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Live site picked up the push
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Wait for ctrl-x.tech to serve this commit
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          set -u
+          short=$(printf '%s' "$SHA" | cut -c1-7)
+          echo "waiting for $short on https://ctrl-x.tech"
+          for i in $(seq 1 40); do
+            live=$(curl -fsS --max-time 10 "https://ctrl-x.tech/deploy.json?cb=$(date +%s%N)" 2>/dev/null \
+              | sed -n 's/.*"short":"\([^"]*\)".*/\1/p')
+            if [ "${live:-}" = "$short" ]; then
+              echo "live: the server published $short"
+              exit 0
+            fi
+            echo "check $i: live is ${live:-unknown}, waiting"
+            sleep 15
+          done
+          echo "ctrl-x.tech did not publish $short within 10 minutes." >&2
+          echo "On the VPS: systemctl status ctrlx-pull.timer; tail -30 /var/lib/ctrlx-pull/deploy.log" >&2
+          exit 1

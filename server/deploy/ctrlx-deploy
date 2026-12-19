@@ -1,0 +1,45 @@
+#!/bin/bash
+# ctrl-x.tech deploy: pull main from GitHub, build, publish to the web root, reload Caddy.
+# Runs as root. Called every minute by ctrlx-pull.timer through /usr/local/bin/ctrlx-pull-deploy,
+# and manually through the restricted ctrlxdeploy SSH key (forced command).
+set -euo pipefail
+export PATH=/usr/local/bin:/usr/bin:/bin
+export HOME=/root
+
+REPO=/srv/ctrlx/repo
+RELEASES=/srv/ctrlx/releases
+WEB=/var/www/ctrl-x.tech
+KEEP=5
+
+exec 9>/run/ctrlx-deploy.lock
+flock -w 600 9 || { echo "ctrlx-deploy: another deploy is running, gave up waiting"; exit 1; }
+
+cd "$REPO"
+git fetch --quiet --prune origin main
+git reset --quiet --hard origin/main
+SHA=$(git rev-parse HEAD)
+SHORT=$(git rev-parse --short HEAD)
+SUBJ=$(git log -1 --pretty=%s)
+
+rm -rf "$REPO/dist"
+node build.mjs >/dev/null
+[ -f "$REPO/dist/index.html" ] || { echo "ctrlx-deploy: build produced no index.html, aborting"; exit 1; }
+
+STAMP=$(date -u +%Y%m%dT%H%M%SZ)
+REL="$RELEASES/$STAMP-$SHORT"
+mkdir -p "$REL"
+rsync -a --delete "$REPO/dist/" "$REL/"
+
+rsync -a --delete "$REL/" "$WEB/"
+printf '{"commit":"%s","short":"%s","release":"%s","deployed_at":"%s"}\n' \
+  "$SHA" "$SHORT" "$(basename "$REL")" "$(date -u +%FT%TZ)" > "$WEB/deploy.json"
+chown -R caddy:caddy "$WEB"
+
+caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null
+systemctl reload caddy >/dev/null 2>&1
+
+ls -1dt "$RELEASES"/*/ 2>/dev/null | tail -n +$((KEEP+1)) | xargs -r rm -rf || true
+
+echo "ctrlx-deploy: published $SHORT to $WEB"
+echo "ctrlx-deploy: release $REL"
+echo "ctrlx-deploy: commit $SUBJ"

@@ -1,0 +1,40 @@
+#!/bin/bash
+# Pull-based deploy for ctrl-x.tech.
+# Checks origin/main once and runs ctrlx-deploy only when it moved. No inbound connection needed.
+set -uo pipefail
+export PATH=/usr/local/bin:/usr/bin:/bin
+export HOME=/root
+
+REPO=/srv/ctrlx/repo
+STATE=/var/lib/ctrlx-pull
+LOG=$STATE/deploy.log
+mkdir -p "$STATE"
+
+cd "$REPO" || exit 1
+REMOTE=$(git ls-remote origin refs/heads/main 2>/dev/null | awk '{print $1; exit}')
+if [ -z "${REMOTE:-}" ]; then
+  echo "ctrlx-pull: cannot read origin/main from GitHub, will retry" >&2
+  exit 0
+fi
+LOCAL=$(git rev-parse HEAD 2>/dev/null || echo none)
+[ "$REMOTE" = "$LOCAL" ] && exit 0
+
+# A commit whose build failed is not retried every minute; a new commit clears it.
+if [ -f "$STATE/failed-sha" ] && [ "$(cat "$STATE/failed-sha")" = "$REMOTE" ]; then
+  exit 0
+fi
+
+# keep the log from growing without bound
+if [ -f "$LOG" ] && [ "$(stat -c %s "$LOG")" -gt 1048576 ]; then
+  mv -f "$LOG" "$LOG.1"
+fi
+
+echo "=== $(date -u +%FT%TZ) main moved to $REMOTE (server had $LOCAL)" >> "$LOG"
+if /usr/local/bin/ctrlx-deploy >> "$LOG" 2>&1; then
+  rm -f "$STATE/failed-sha"
+  tail -3 "$LOG"
+else
+  echo "$REMOTE" > "$STATE/failed-sha"
+  echo "ctrlx-pull: deploy of $REMOTE failed, see $LOG" >&2
+  tail -5 "$LOG" >&2
+fi

@@ -1,0 +1,20 @@
+#!/bin/bash
+# Roll ctrl-x.tech back to a kept release. Root SSH only; the deploy key cannot run this.
+#   ctrlx-rollback list
+#   ctrlx-rollback <release-dir-name>
+set -euo pipefail
+RELEASES=/srv/ctrlx/releases
+WEB=/var/www/ctrl-x.tech
+case "${1:-list}" in
+  list)
+    ls -1dt "$RELEASES"/*/ 2>/dev/null | while read -r d; do basename "$d"; done
+    ;;
+  *)
+    REL="$RELEASES/$1"
+    [ -d "$REL" ] || { echo "ctrlx-rollback: no such release: $1"; exit 1; }
+    rsync -a --delete "$REL/" "$WEB/"
+    chown -R caddy:caddy "$WEB"
+    systemctl reload caddy
+    echo "ctrlx-rollback: $WEB now serves release $1"
+    ;;
+esac

@@ -1,0 +1,9 @@
+[Unit]
+Description=ctrl-x.tech pull deploy (rebuild when origin/main changes)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/ctrlx-pull-deploy
+Nice=10
