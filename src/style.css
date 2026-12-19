@@ -363,9 +363,7 @@ button {
 }
 .hero-top {
   display: grid;
-  grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
-  gap: clamp(20px, 4vw, 48px);
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr);
 }
 .hero-h1 {
   font-size: clamp(2rem, 9.1vw, 3.4rem);
@@ -390,26 +388,29 @@ button {
     font-size: clamp(3.2rem, 7.8vw, 6.3rem);
   }
 }
-.hero-mark {
-  display: grid;
-  place-items: center;
-  padding-bottom: 6px;
-}
-.hero-logo {
+/* the Ctrl-X lockup set inline in the second headline line, on the same
+   baseline as the words and at their cap height (it inherits the h1 size) */
+.hero-hit-mark {
   display: inline-flex;
   align-items: center;
   gap: 0.05em;
+  direction: ltr;
   font-weight: 600;
   letter-spacing: -0.02em;
-  direction: ltr;
   line-height: 1;
   color: var(--paper);
-  font-size: clamp(2.2rem, 5.6vw, 4.2rem);
+  vertical-align: baseline;
 }
-.hero-logo-x {
+.hero-hit-x {
   width: 1.2em;
   height: auto;
   transform: translateY(-0.055em);
+}
+/* Arabic letters are shorter than Latin caps at the same size, so the lockup
+   comes down to sit optically level with "دوس" (0.78 x 66px cap ~ 51px against
+   a 47px Arabic letter height) */
+[dir='rtl'] .hero-hit-mark {
+  font-size: 0.78em;
 }
 .hero-sub {
   display: flex;
@@ -1065,21 +1066,6 @@ button {
      the link hangs under the panel with no label; hide the block while open */
   html.menu-open .hero-talk {
     visibility: hidden;
-  }
-  .hero-top {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: 14px;
-  }
-  .hero-mark {
-    place-items: start;
-    padding-top: 2px;
-  }
-  .hero-logo {
-    font-size: 1.5rem;
-  }
-  [dir='rtl'] .hero-mark {
-    place-items: start;
   }
   .stage {
     perspective: 1100px;
