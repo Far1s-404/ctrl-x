@@ -1087,6 +1087,11 @@ button {
   .hero-h1 {
     font-size: clamp(2.4rem, 12vw, 3.4rem);
   }
+  /* the Arabic headline is one sentence that has to wrap on a phone; balance
+     the lines so it breaks after "إلى" instead of leaving "برمجي؟" alone */
+  [dir='rtl'] .hero-h1 {
+    text-wrap: balance;
+  }
   .f-row {
     grid-template-columns: 1fr;
   }

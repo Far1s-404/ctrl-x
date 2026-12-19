@@ -154,7 +154,7 @@ const C = {
             'Company sites that open in under two seconds on a phone on 3G',
             'Booking, ordering and online payment',
             'Arabic and English, right to left done properly, not flipped at the end',
-            'SEO & GEO Set up so you show up when someone searches your name and your city in search engines and AI overview',
+            'SEO & GEO: set up so you show up when someone searches your name and your city, in search engines and in AI overviews',
           ],
         },
         {
@@ -378,7 +378,7 @@ const C = {
             'مواقع للشركات تُحمّل خلال أقل من ثانيتين حتى على اتصال 3G',
             'إتاحة الحجز والطلب والدفع إلكترونيًا',
             'تجربة عربية وإنجليزية متكاملة، مع دعم اتجاه الكتابة من اليمين إلى اليسار منذ البداية',
-            'تهيئة لمحركات البحث التقليدية ومحركات البحث المدعومة بالذكاء الاصطناعي (SEO وGEO)، لمساعدة العملاء في العثور على نشاطك',
+            'SEO وGEO: تهيئة تساعدك على الظهور عندما يبحث أحد عن اسمك واسم مدينتك، في محركات البحث وفي ملخصات الذكاء الاصطناعي',
           ],
         },
         {
