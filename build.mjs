@@ -140,8 +140,11 @@ const C = {
     },
     services: {
       label: '02 / What we build',
-      title: 'Why work with us?',
-      intro: 'Not just another website. Not another off-the-shelf solution.',
+      title: 'Why build with CTRL-X?',
+      intro: [
+        'Not just another website. Not another off-the-shelf solution.',
+        'We engineer digital products around your business — from the interface your customers use to the systems, infrastructure and technology powering everything behind it.',
+      ],
       items: [
         {
           n: '01',
@@ -361,8 +364,11 @@ const C = {
     },
     services: {
       label: '02 / بنبني إيه',
-      title: 'تشتغل معانا ليه؟',
-      intro: 'مفيش لوجو في يوم ولا باكدجات متابعين. برمجيات، والاستضافة اللي بتشغّلها.',
+      title: 'ليه تبني مع CTRL-X؟',
+      intro: [
+        'مش مجرد موقع. ولا حل جاهز من اللي بيتباع.',
+        'إحنا بنبني منتجات رقمية حوالين شغلك — من الواجهة اللي عملاؤك بيستخدموها، للأنظمة والبنية التحتية والتقنية اللي شغالة ورا كل ده.',
+      ],
       items: [
         {
           n: '01',
@@ -854,7 +860,7 @@ function page(t) {
       <div class="sec-head">
         <h2 data-rv>${redLast(t.services.title)}</h2>
       </div>
-      <p class="sec-intro" data-rv style="--i:1">${esc(t.services.intro)}</p>
+      <div class="sec-intro" data-rv style="--i:1">${[].concat(t.services.intro).map((x) => `<p>${esc(x)}</p>`).join('')}</div>
       <div class="svc-grid">${svc}
       </div>
     </div>

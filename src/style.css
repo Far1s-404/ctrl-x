@@ -602,6 +602,14 @@ button {
   font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
   line-height: 1.7;
 }
+.sec-intro p + p {
+  margin-top: 0.7em;
+}
+/* the services intro carries a longer sentence; a slightly wider measure
+   keeps its first line from breaking after "off-the-shelf" */
+#services .sec-intro {
+  max-width: 50ch;
+}
 [dir='rtl'] .sec-intro {
   line-height: 1.95;
 }
