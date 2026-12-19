@@ -957,7 +957,7 @@ function localizedPage(t, route, render) {
     .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n/g, '')
     .replace(/<link rel="canonical" [^>]*>/, '<link rel="canonical" href="' + SITE.url + current + '">\n' + alternate)
     .replace(/<meta property="og:url" [^>]*>/, '<meta property="og:url" content="' + SITE.url + current + '">')
-    .replace(/<a class="lang" href="[^"]*"/, '<a class="lang" href="' + languages[switchTo] + route + '"')
+    .replace(/<a class="lang" href="[^"]*"/, '<a class="lang" href="' + (switchTo === 'ar' ? '/arabic/' : languages[switchTo]) + route + '"')
     .replace(/(<div class="footer-links">[\s\S]*?<\/a>\s*)<a [^>]+hreflang=[^>]+>[^<]+<\/a>/, (_, before) => before + languageLinks(t.lang, route)));
 }
 
