@@ -488,7 +488,7 @@ button {
   align-items: center;
   gap: clamp(12px, 1.8vw, 22px);
   width: max-content;
-  animation: slide 42s linear infinite;
+  animation: slide 128s linear infinite;
 }
 .band-track > * {
   font-size: clamp(0.875rem, 1.35vw, 1.0625rem);

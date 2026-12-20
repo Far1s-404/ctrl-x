@@ -134,7 +134,7 @@ const C = {
       talk: "Let's talk!",
       trust: ['Fixed price before we start', 'You own the domain and the code', 'You talk to the person who builds it, not a salesperson'],
     },
-    ticker: ['Websites', 'Internal systems', 'Mobile apps', 'Arabic + English', 'Egypt'],
+    ticker: ['Websites', 'Internal systems', 'Mobile apps', 'Arabic + English'],
     who: {
       label: '01 / Who it is for',
       title: 'For businesses that still run on paper, phone calls and one spreadsheet.',
@@ -358,7 +358,7 @@ const C = {
       talk: 'لنتحدث!',
       trust: ['تكلفة متفق عليها قبل بدء التنفيذ', 'النطاق والشفرة البرمجية ملكك', 'تواصل مباشر مع المسؤول عن التنفيذ'],
     },
-    ticker: ['مواقع إلكترونية', 'أنظمة داخلية', 'تطبيقات للهواتف', 'العربية والإنجليزية', 'مصر'],
+    ticker: ['مواقع إلكترونية', 'أنظمة داخلية', 'تطبيقات للهواتف', 'العربية والإنجليزية'],
     who: {
       label: '01 / لمن صُممت خدماتنا',
       title: 'للشركات التي لا تزال تدير أعمالها بالورق والمكالمات وجداول البيانات.',
@@ -581,7 +581,7 @@ const C = {
       talk: 'نتكلم؟',
       trust: ['بنتفق على السعر من الأول', 'الدومين والكود ملكك', 'بتكلّم اللي شغّال على مشروعك مباشرة'],
     },
-    ticker: ['مواقع', 'سيستمات للشركات', 'تطبيقات موبايل', 'عربي وإنجليزي', 'مصر'],
+    ticker: ['مواقع', 'سيستمات للشركات', 'تطبيقات موبايل', 'عربي وإنجليزي'],
     who: {
       label: '01 / بنشتغل مع مين؟',
       title: 'لسه بتتابع شغلك بين الدفتر والواتساب والإكسل؟',
@@ -966,7 +966,8 @@ function page(t) {
   const alt = t.lang === 'en' ? 'ar' : 'en';
   const altUrl = t.lang === 'en' ? `${SITE.url}/ar/` : `${SITE.url}/`;
   const selfUrl = t.lang === 'en' ? `${SITE.url}/` : `${SITE.url}/ar/`;
-  const ogImage = (t.lang === 'en' ? `${SITE.url}/og.png` : `${SITE.url}/og-ar.png`) + `?v=${VER}`;
+  const ogFile = t.lang === 'en' ? 'og-hero-en.png' : (t.lang === 'ar-EG' ? 'og-hero-ar-eg.png' : 'og-hero-ar.png');
+  const ogImage = `${SITE.url}/${ogFile}?v=${VER}`;
 
   const navLinks = t.nav.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join('\n          ');
 
@@ -1059,7 +1060,7 @@ function page(t) {
   const bandCopy = t.ticker
     .map((w) => `<span>${esc(w)}</span><i class="bsep" aria-hidden="true">✕</i>`)
     .join('');
-  const bandItems = bandCopy + bandCopy;
+  const bandItems = bandCopy.repeat(6);
 
   const options = t.contact.options.map((o) => `<option>${esc(o)}</option>`).join('');
   const trust = t.hero.trust.map((x) => `<span>${esc(x)}</span>`).join('');
@@ -1657,7 +1658,7 @@ fs.copyFileSync(path.join(ROOT, 'src', 'style.css'), path.join(DIST, 'assets', '
 fs.copyFileSync(path.join(ROOT, 'src', 'app.js'), path.join(DIST, 'assets', 'app.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'work.js'), path.join(DIST, 'assets', 'work.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'favicon.svg'), path.join(DIST, 'favicon.svg'));
-for (const f of ['favicon.ico', 'favicon-32.png', 'favicon-48.png', 'favicon-96.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'site.webmanifest', 'og.png', 'og-ar.png']) {
+for (const f of ['favicon.ico', 'favicon-32.png', 'favicon-48.png', 'favicon-96.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'site.webmanifest', 'og-hero-en.png', 'og-hero-ar.png', 'og-hero-ar-eg.png']) {
   const p = path.join(ROOT, 'src', f);
   if (fs.existsSync(p)) fs.copyFileSync(p, path.join(DIST, f));
 }
