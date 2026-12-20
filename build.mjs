@@ -1534,6 +1534,21 @@ function contactPage(t) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(cp.title)} · Ctrl-X</title>
 <meta name="description" content="${esc(cp.lede)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ctrl-X">
+<meta property="og:title" content="${esc(cp.title)} · Ctrl-X">
+<meta property="og:description" content="${esc(cp.lede)}">
+<meta property="og:url" content="${SITE.url}${t.lang === 'en' ? '/contact/' : '/ar/contact/'}">
+<meta property="og:image" content="${SITE.url}/${t.lang === 'en' ? 'og-hero-en.png' : (t.lang === 'ar-EG' ? 'og-hero-ar-eg.png' : 'og-hero-ar.png')}?v=${VER}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ctrl-X">
+<meta property="og:locale" content="${t.lang === 'en' ? 'en_US' : 'ar_EG'}">
+<meta property="og:locale:alternate" content="${t.lang === 'en' ? 'ar_EG' : 'en_US'}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(cp.title)} · Ctrl-X">
+<meta name="twitter:description" content="${esc(cp.lede)}">
+<meta name="twitter:image" content="${SITE.url}/${t.lang === 'en' ? 'og-hero-en.png' : (t.lang === 'ar-EG' ? 'og-hero-ar-eg.png' : 'og-hero-ar.png')}?v=${VER}">
 <link rel="canonical" href="${SITE.url}${t.lang === 'en' ? '/contact/' : '/ar/contact/'}">
 <link rel="alternate" hreflang="${alt}" href="${SITE.url}${t.lang === 'en' ? '/ar/contact/' : '/contact/'}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
