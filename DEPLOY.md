@@ -50,19 +50,36 @@ The nav control on the English pages points at `/arabic/` (or
 Cloudflare passes to the origin as `CF-IPCountry`, so nothing is guessed in the
 browser and no stored choice can pin it:
 
-    @arabic path_regexp arabic ^/arabic(/.*)?$
+    @arabic path_regexp arabic ^/arabic(?:/(.*))?$
     @arabicEg {
-        path_regexp arabic ^/arabic(/.*)?$
+        path_regexp arabic ^/arabic(?:/(.*))?$
         header CF-IPCountry EG
     }
+    @arabicQ {
+        path_regexp arabic ^/arabic(?:/(.*))?$
+        expression {http.request.uri.query} != ""
+    }
+    @arabicEgQ {
+        path_regexp arabic ^/arabic(?:/(.*))?$
+        header CF-IPCountry EG
+        expression {http.request.uri.query} != ""
+    }
     header @arabic Cache-Control "no-store"
-    redir @arabicEg /ar-eg{re.arabic.1} 302
-    redir @arabic /ar{re.arabic.1} 302
+    redir @arabicEgQ /ar-eg/{re.arabic.1}?{http.request.uri.query} 302
+    redir @arabicQ /ar/{re.arabic.1}?{http.request.uri.query} 302
+    redir @arabicEg /ar-eg/{re.arabic.1} 302
+    redir @arabic /ar/{re.arabic.1} 302
 
-That block lives in `/etc/caddy/Caddyfile` inside the `ctrl-x.tech` site block,
-between the `tls` line and `@api`. It is not deployed from here, so a rebuilt
-server has to get it by hand: add the block, then `caddy validate --config
-/etc/caddy/Caddyfile --adapter caddyfile` and `systemctl reload caddy`.
+The same site block also sets the cache policy: HTML revalidates on every visit
+(`Cache-Control: no-cache`), so a phone never keeps a page whose links point at
+the wrong place, while everything under `/assets/`, the films page's own files
+and the icons and OG images get `public, max-age=86400`.
+
+Both blocks live in `/etc/caddy/Caddyfile` inside the `ctrl-x.tech` site block:
+the Arabic rules after the `tls` line, the cache rules just before
+`handle_errors`. They are not deployed from here, so a rebuilt server has to get
+them by hand: add the blocks, then `caddy validate --config /etc/caddy/Caddyfile
+--adapter caddyfile` and `systemctl reload caddy`.
 
 Only `/arabic/*` is resolved this way. `/`, `/ar/` and `/ar-eg/` always serve
 what their URL says, and the footer links to each variant stay plain links.
