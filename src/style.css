@@ -1012,6 +1012,7 @@ button {
   cursor: pointer;
   font-size: 0.9375rem;
   color: var(--text);
+  text-align: start;
 }
 .cc-item.is-active,
 .cc-item:hover {
