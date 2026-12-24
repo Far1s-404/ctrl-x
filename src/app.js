@@ -86,16 +86,264 @@
     );
   }
 
+  /* phone: country code first, then the number ---------------------- */
+  var CC_RAW = "AC:247:5,6:AC|AD:376:6,8,9:Andorra|AE:971:5,6,7,8,9,10,11,12:United Arab Emirates|AF:93:9:Afghanistan|AG:1:10:Antigua and Barbuda|AI:1:10:Anguilla|AL:355:6,7,8,9:Albania|AM:374:8:Armenia|AO:244:9:Angola|AR:54:10,11:Argentina|AS:1:10:American Samoa|AT:43:4,5,6,7,8,9,10,11,12,13:Austria|AU:61:5,6,7,8,9,10,12:Australia|AW:297:7:Aruba|AX:358:5,6,7,8,9,10,11,12:Åland Islands|AZ:994:9:Azerbaijan|BA:387:8,9:Bosnia and Herzegovina|BB:1:10:Barbados|BD:880:6,7,8,9,10:Bangladesh|BE:32:8,9:Belgium|BF:226:8:Burkina Faso|BG:359:6,7,8,9,12:Bulgaria|BH:973:8:Bahrain|BI:257:8:Burundi|BJ:229:8,10:Benin|BL:590:9:Saint Barthélemy|BM:1:10:Bermuda|BN:673:7:Brunei Darussalam|BO:591:8,9:Bolivia, Plurinational State of|BQ:599:7:Bonaire, Sint Eustatius and Saba|BR:55:8,9,10,11:Brazil|BS:1:10:Bahamas|BT:975:7,8:Bhutan|BW:267:7,8,10:Botswana|BY:375:6,7,8,9,10,11:Belarus|BZ:501:7,11:Belize|CA:1:7,10:Canada|CC:61:6,7,8,9,10,12:Cocos (Keeling) Islands|CD:243:7,8,9,10:Congo, the Democratic Republic of the|CF:236:8:Central African Republic|CG:242:9:Congo|CH:41:9,12:Switzerland|CI:225:10:Côte d'Ivoire|CK:682:5:Cook Islands|CL:56:9,10,11:Chile|CM:237:8,9:Cameroon|CN:86:7,8,9,10,11,12:China|CO:57:8,10,11:Colombia|CR:506:8,10:Costa Rica|CU:53:6,7,8,10:Cuba|CV:238:7:Cape Verde|CW:599:7,8:Curaçao|CX:61:6,7,8,9,10,12:Christmas Island|CY:357:8:Cyprus|CZ:420:9,10,11,12:Czech Republic|DE:49:4,5,6,7,8,9,10,11,12,13,14,15:Germany|DJ:253:8:Djibouti|DK:45:8:Denmark|DM:1:10:Dominica|DO:1:10:Dominican Republic|DZ:213:8,9:Algeria|EC:593:8,9,10,11:Ecuador|EE:372:7,8,10:Estonia|EG:20:8,9,10:Egypt|EH:212:9:Western Sahara|ER:291:7:Eritrea|ES:34:9:Spain|ET:251:9:Ethiopia|FI:358:5,6,7,8,9,10,11,12:Finland|FJ:679:7,11:Fiji|FK:500:5:Falkland Islands (Malvinas)|FM:691:7:Micronesia, Federated States of|FO:298:6:Faroe Islands|FR:33:9:France|GA:241:7,8:Gabon|GB:44:7,9,10:United Kingdom|GD:1:10:Grenada|GE:995:9:Georgia|GF:594:9:French Guiana|GG:44:7,9,10:Guernsey|GH:233:8,9:Ghana|GI:350:8:Gibraltar|GL:299:6:Greenland|GM:220:7:Gambia|GN:224:8,9:Guinea|GP:590:9:Guadeloupe|GQ:240:9:Equatorial Guinea|GR:30:10,11,12:Greece|GT:502:8,11:Guatemala|GU:1:10:Guam|GW:245:7,9:Guinea-Bissau|GY:592:7:Guyana|HK:852:5,6,7,8,9,11:Hong Kong|HN:504:8,11:Honduras|HR:385:6,7,8,9:Croatia|HT:509:8:Haiti|HU:36:8,9:Hungary|ID:62:7,8,9,10,11,12,13,14,15,16,17:Indonesia|IE:353:7,8,9,10:Ireland|IL:972:7,8,9,10,11,12:Israel|IM:44:10:Isle of Man|IN:91:8,9,10,11,12,13:India|IO:246:7:British Indian Ocean Territory|IQ:964:8,9,10:Iraq|IR:98:4,5,6,7,10:Iran, Islamic Republic of|IS:354:7,9:Iceland|IT:39:6,7,8,9,10,11,12:Italy|JE:44:10:Jersey|JM:1:10:Jamaica|JO:962:8,9:Jordan|JP:81:8,9,10,11,12,13,14,15,16,17:Japan|KE:254:7,8,9,10:Kenya|KG:996:9,10:Kyrgyzstan|KH:855:8,9,10:Cambodia|KI:686:5,8:Kiribati|KM:269:7:Comoros|KN:1:10:Saint Kitts and Nevis|KP:850:8,10:Korea, Democratic People's Republic of|KR:82:5,6,8,9,10,11,12,13,14:Korea, Republic of|KW:965:7,8:Kuwait|KY:1:10:Cayman Islands|KZ:7:10,14:Kazakhstan|LA:856:8,9,10:Lao People's Democratic Republic|LB:961:7,8:Lebanon|LC:1:10:Saint Lucia|LI:423:7,9:Liechtenstein|LK:94:9:Sri Lanka|LR:231:7,8,9:Liberia|LS:266:8:Lesotho|LT:370:8:Lithuania|LU:352:4,5,6,7,8,9,10,11:Luxembourg|LV:371:8:Latvia|LY:218:9:Libya|MA:212:9:Morocco|MC:377:8,9:Monaco|MD:373:8:Moldova, Republic of|ME:382:8,9:Montenegro|MF:590:9:Saint Martin (French part)|MG:261:9:Madagascar|MH:692:7:Marshall Islands|MK:389:8:Macedonia, the Former Yugoslav Republic of|ML:223:8:Mali|MM:95:6,7,8,9,10:Myanmar|MN:976:8,9,10:Mongolia|MO:853:7,8:Macao|MP:1:10:Northern Mariana Islands|MQ:596:9:Martinique|MR:222:8:Mauritania|MS:1:10:Montserrat|MT:356:8:Malta|MU:230:7,8,10:Mauritius|MV:960:7,10:Maldives|MW:265:7,9:Malawi|MX:52:10:Mexico|MY:60:8,9,10:Malaysia|MZ:258:8,9:Mozambique|NA:264:8,9:Namibia|NC:687:6:New Caledonia|NE:227:8:Niger|NF:672:6:Norfolk Island|NG:234:8,10,11,12,13,14:Nigeria|NI:505:8:Nicaragua|NL:31:5,6,7,8,9,10,11:Netherlands|NO:47:5,8:Norway|NP:977:8,10,11:Nepal|NR:674:7:Nauru|NU:683:4,7:Niue|NZ:64:5,6,7,8,9,10:New Zealand|OM:968:7,8,9:Oman|PA:507:7,8,10,11:Panama|PE:51:8,9:Peru|PF:689:6,8,9:French Polynesia|PG:675:7,8:Papua New Guinea|PH:63:6,8,9,10,11,12,13:Philippines|PK:92:8,9,10,11,12:Pakistan|PL:48:6,7,8,9,10:Poland|PM:508:6,9:Saint Pierre and Miquelon|PR:1:10:Puerto Rico|PS:970:8,9,10:Palestine, State of|PT:351:9:Portugal|PW:680:7:Palau|PY:595:6,7,8,9,10,11:Paraguay|QA:974:7,8,9,11:Qatar|RE:262:9:Réunion|RO:40:6,9:Romania|RS:381:6,7,8,9,10,11,12:Serbia|RU:7:10,14:Russian Federation|RW:250:8,9:Rwanda|SA:966:9,10:Saudi Arabia|SB:677:5,7:Solomon Islands|SC:248:7:Seychelles|SD:249:9:Sudan|SE:46:6,7,8,9,10,12:Sweden|SG:65:8,10,11:Singapore|SH:290:4,5:Saint Helena, Ascension and Tristan da Cunha|SI:386:5,6,7,8:Slovenia|SJ:47:5,8:Svalbard and Jan Mayen|SK:421:6,7,9:Slovakia|SL:232:8:Sierra Leone|SM:378:8,10:San Marino|SN:221:9:Senegal|SO:252:6,7,8,9:Somalia|SR:597:6,7:Suriname|SS:211:9:South Sudan|ST:239:7:Sao Tome and Principe|SV:503:7,8,11:El Salvador|SX:1:10:Sint Maarten (Dutch part)|SY:963:8,9:Syrian Arab Republic|SZ:268:8,9:Eswatini|TA:290:4:TA|TC:1:10:Turks and Caicos Islands|TD:235:8:Chad|TG:228:8:Togo|TH:66:8,9,10,13:Thailand|TJ:992:9:Tajikistan|TK:690:4,5,6,7:Tokelau|TL:670:7,8:Timor-Leste|TM:993:8:Turkmenistan|TN:216:8:Tunisia|TO:676:5,7:Tonga|TR:90:7,10,12,13:Turkey|TT:1:10:Trinidad and Tobago|TV:688:5,6,7:Tuvalu|TW:886:7,8,9,10,11:Taiwan, Province of China|TZ:255:9:Tanzania, United Republic of|UA:380:9,10:Ukraine|UG:256:9:Uganda|US:1:10:United States|UY:598:6,7,8,9,10,11,12,13:Uruguay|UZ:998:9:Uzbekistan|VA:39:6,7,8,9,10,11,12:Holy See (Vatican City State)|VC:1:10:Saint Vincent and the Grenadines|VE:58:10:Venezuela, Bolivarian Republic of|VG:1:10:Virgin Islands, British|VI:1:10:Virgin Islands, U.S.|VN:84:7,8,9,10:Viet Nam|VU:678:5,7:Vanuatu|WF:681:6,9:Wallis and Futuna|WS:685:5,6,7,10:Samoa|XK:383:8,9,10,11,12:XK|YE:967:7,8,9:Yemen|YT:262:9:Mayotte|ZA:27:5,6,7,8,9,10:South Africa|ZM:260:9:Zambia|ZW:263:5,6,7,8,9,10:Zimbabwe";
+  var CC = [];
+  CC_RAW.split('|').forEach(function (row) {
+    var p = row.split(':');
+    if (p.length < 3 || !p[0] || !p[1]) return;
+    CC.push({
+      iso: p[0],
+      dial: p[1],
+      lens: p[2] ? p[2].split(',').map(Number) : [],
+      en: p[3] || p[0]
+    });
+  });
+  var CC_DEFAULT = 'EG';
+  var langTag = html.getAttribute('lang') || 'en';
+  var regionNames = null;
+  try {
+    if (window.Intl && window.Intl.DisplayNames) {
+      regionNames = new window.Intl.DisplayNames([langTag], { type: 'region' });
+    }
+  } catch (e) { regionNames = null; }
+
+  var ccName = function (c) {
+    if (regionNames) {
+      try {
+        var n = regionNames.of(c.iso);
+        if (n && n !== c.iso) return n;
+      } catch (e) {}
+    }
+    return c.en;
+  };
+  var flagOf = function (iso) {
+    var out = '';
+    for (var i = 0; i < iso.length; i++) out += String.fromCodePoint(127397 + iso.charCodeAt(i));
+    return out;
+  };
+  var digitsOf = function (s) { return String(s == null ? '' : s).replace(/[^\d]/g, ''); };
+  var ccByIso = function (iso) {
+    for (var i = 0; i < CC.length; i++) if (CC[i].iso === iso) return CC[i];
+    return null;
+  };
+  var ccFromDial = function (digits) {
+    var best = null;
+    for (var i = 0; i < CC.length; i++) {
+      var c = CC[i];
+      if (digits.indexOf(c.dial) === 0 && (!best || c.dial.length > best.dial.length)) best = c;
+    }
+    return best;
+  };
+
+  /* Loose but real: the national digits have to be a length that country uses. */
+  var composePhone = function (c, raw) {
+    var d = digitsOf(raw);
+    if (!d) return { err: 'missing', country: c };
+    var nat = d.replace(/^0+/, '');
+    if (!nat) return { err: 'short', country: c };
+    var lens = c.lens && c.lens.length ? c.lens : [];
+    var min = lens.length ? Math.min.apply(null, lens) : 6;
+    var max = lens.length ? Math.max.apply(null, lens) : 15;
+    var fits = function (n) {
+      if (lens.length && lens.indexOf(n) !== -1) return true;
+      return n >= min && n <= max;
+    };
+    if (!fits(nat.length) && !fits(d.length)) {
+      return { err: nat.length < min ? 'short' : 'long', country: c };
+    }
+    if (c.dial.length + nat.length > 15) return { err: 'long', country: c };
+    return { full: '+' + c.dial + nat, country: c };
+  };
+
+  var phoneField = function (root, errEl) {
+    var btn = root.querySelector('[data-cc-btn]');
+    var flagEl = root.querySelector('[data-cc-flag]');
+    var dialEl = root.querySelector('[data-cc-dial]');
+    var pop = root.querySelector('[data-cc-pop]');
+    var search = root.querySelector('[data-cc-search]');
+    var list = root.querySelector('[data-cc-list]');
+    var input = root.querySelector('input[name="phone"]');
+    if (!btn || !pop || !search || !list) return null;
+
+    var current = ccByIso(CC_DEFAULT) || CC[0];
+    var active = 0;
+    var shown = [];
+    var emptyText = list.getAttribute('data-empty') || '';
+
+    var paint = function () {
+      flagEl.textContent = flagOf(current.iso);
+      dialEl.textContent = '+' + current.dial;
+      btn.setAttribute('aria-label', ccName(current) + ' +' + current.dial);
+      if (input) input.setAttribute('data-dial', current.dial);
+    };
+
+    var render = function () {
+      var q = (search.value || '').trim().toLowerCase();
+      var qd = q.replace(/[^\d]/g, '');
+      shown = [];
+      for (var i = 0; i < CC.length; i++) {
+        var c = CC[i];
+        if (!q) { shown.push(c); continue; }
+        var name = ccName(c).toLowerCase();
+        if (name.indexOf(q) !== -1 || c.en.toLowerCase().indexOf(q) !== -1) { shown.push(c); continue; }
+        if (c.iso.toLowerCase() === q) { shown.push(c); continue; }
+        if (qd && c.dial.indexOf(qd) === 0) { shown.push(c); continue; }
+      }
+      active = 0;
+      var frag = doc.createDocumentFragment();
+      shown.forEach(function (c, i) {
+        var li = doc.createElement('li');
+        li.className = 'cc-item' + (c.iso === current.iso ? ' is-on' : '') + (i === 0 ? ' is-active' : '');
+        li.setAttribute('role', 'option');
+        li.setAttribute('aria-selected', c.iso === current.iso ? 'true' : 'false');
+        li.setAttribute('data-iso', c.iso);
+        var f = doc.createElement('span');
+        f.className = 'cc-i-flag';
+        f.setAttribute('aria-hidden', 'true');
+        f.textContent = flagOf(c.iso);
+        var n = doc.createElement('span');
+        n.className = 'cc-i-name';
+        n.textContent = ccName(c);
+        var dl = doc.createElement('span');
+        dl.className = 'cc-i-dial';
+        dl.setAttribute('dir', 'ltr');
+        dl.textContent = '+' + c.dial;
+        var ic = doc.createElement('span');
+        ic.className = 'cc-i-iso';
+        ic.textContent = c.iso;
+        li.appendChild(f); li.appendChild(n); li.appendChild(dl); li.appendChild(ic);
+        frag.appendChild(li);
+      });
+      list.textContent = '';
+      if (!shown.length) {
+        var none = doc.createElement('li');
+        none.className = 'cc-none';
+        none.textContent = emptyText;
+        list.appendChild(none);
+      } else {
+        list.appendChild(frag);
+      }
+    };
+
+    var close = function (back) {
+      pop.hidden = true;
+      root.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      if (back) btn.focus();
+    };
+    var open = function () {
+      search.value = '';
+      render();
+      pop.hidden = false;
+      root.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      var on = list.querySelector('.is-on') || list.querySelector('.cc-item');
+      if (on && on.scrollIntoView) on.scrollIntoView({ block: 'center' });
+      search.focus();
+    };
+    var choose = function (iso) {
+      var c = ccByIso(iso);
+      if (!c) return;
+      current = c;
+      paint();
+      close();
+      if (input) input.focus();
+    };
+
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (pop.hidden) open(); else close(true);
+    });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      else if (e.key === 'Escape') close(true);
+    });
+    search.addEventListener('input', render);
+    search.addEventListener('keydown', function (e) {
+      var items = list.querySelectorAll('.cc-item');
+      if (!items.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        for (var i = 0; i < items.length; i++) items[i].classList.toggle('is-active', i === active);
+        if (items[active].scrollIntoView) items[active].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        var t = items[active];
+        if (t) choose(t.getAttribute('data-iso'));
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        close(true);
+      }
+    });
+    list.addEventListener('click', function (e) {
+      var el = e.target;
+      while (el && el !== list && !el.getAttribute('data-iso')) el = el.parentNode;
+      if (el && el !== list) choose(el.getAttribute('data-iso'));
+    });
+    doc.addEventListener('click', function (e) {
+      if (pop.hidden) return;
+      if (!root.contains(e.target)) close();
+    });
+
+    /* a pasted +country number picks the country for the visitor */
+    if (input) {
+      input.addEventListener('input', function () {
+        var v = input.value.trim();
+        if (v.charAt(0) !== '+') return;
+        var d = digitsOf(v);
+        var c = ccFromDial(d);
+        if (c && d.length > c.dial.length) {
+          current = c;
+          paint();
+          input.value = d.slice(c.dial.length);
+        }
+      });
+    }
+
+    paint();
+
+    var showError = function (msg) {
+      if (!errEl) return;
+      errEl.textContent = msg;
+      errEl.hidden = false;
+      root.classList.add('has-err');
+      if (input) input.setAttribute('aria-invalid', 'true');
+    };
+    var clearError = function () {
+      if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+      root.classList.remove('has-err');
+      if (input) input.removeAttribute('aria-invalid');
+    };
+    if (input) input.addEventListener('input', clearError);
+
+    return {
+      country: function () { return current; },
+      showError: showError,
+      clearError: clearError
+    };
+  };
+
   /* contact form --------------------------------------------------- */
   var form = doc.getElementById('form');
   if (form) {
     var status = doc.getElementById('fsent');
+    var ferr = doc.getElementById('ferr');
     var btn = form.querySelector('button[type="submit"]');
     var submitLabel = btn ? btn.textContent : 'Send';
     var okMsg = form.getAttribute('data-ok') || 'Sent.';
     var failMsg = form.getAttribute('data-fail') || 'Failed.';
+    var busyMsg = form.getAttribute('data-busy') || failMsg;
     var sendingMsg = form.getAttribute('data-sending') || 'Sending…';
     var to = form.getAttribute('data-email') || 'hello@ctrl-x.tech';
+    var msgs = {
+      missing: form.getAttribute('data-err-missing') || '',
+      short: form.getAttribute('data-err-short') || '',
+      long: form.getAttribute('data-err-long') || ''
+    };
+    var phoneRoot = form.querySelector('[data-cc]');
+    var phoneUI = phoneRoot ? phoneField(phoneRoot, ferr) : null;
 
     var val = function (fd, k) {
       return (fd.get(k) || '').toString().trim();
@@ -109,16 +357,28 @@
       return 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
     };
 
-    var say = function (msg) {
+    var say = function (msg, link) {
       if (!status) return;
       status.textContent = msg;
+      if (link) {
+        var a = doc.createElement('a');
+        a.href = link;
+        a.textContent = ' ' + to;
+        status.appendChild(a);
+      }
       status.hidden = false;
+    };
+
+    var phoneMsg = function (p) {
+      var tpl = p.err === 'missing' ? msgs.missing : p.err === 'short' ? msgs.short : msgs.long;
+      return String(tpl || '').replace('{country}', ccName(p.country) + ' (+' + p.country.dial + ')');
     };
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var fd = new FormData(form);
       if (val(fd, 'website')) return; // honeypot: silently drop bots
+      if (phoneUI) phoneUI.clearError();
 
       var v = {
         name: val(fd, 'name'),
@@ -128,11 +388,27 @@
         message: val(fd, 'message'),
         lang: isRTL ? 'ar' : 'en',
       };
-      if (!v.name || !v.phone) {
-        var missing = form.querySelector(v.name ? 'input[name="phone"]' : 'input[name="name"]');
-        if (missing) missing.focus();
+      if (!v.name) {
+        var missName = form.querySelector('input[name="name"]');
+        if (missName) missName.focus();
         return;
       }
+      var p = composePhone(phoneUI ? phoneUI.country() : ccByIso(CC_DEFAULT) || CC[0], v.phone);
+      if (p.err) {
+        if (phoneUI) phoneUI.showError(phoneMsg(p));
+        else say(failMsg);
+        return;
+      }
+      v.phone = p.full;
+
+      var payload = {
+        name: v.name,
+        business: v.business,
+        phone: v.phone,
+        topic: v.need,
+        message: v.message,
+        lang: v.lang,
+      };
 
       if (btn) {
         btn.disabled = true;
@@ -152,26 +428,39 @@
         return;
       }
 
-      fetch('/api/lead', {
+      fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(v),
+        body: JSON.stringify(payload),
       })
         .then(function (r) {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.json();
+          return r
+            .json()
+            .catch(function () { return {}; })
+            .then(function (d) {
+              d = d || {};
+              d.status = r.status;
+              return d;
+            });
         })
-        .then(function () {
-          form.reset();
-          say(okMsg);
+        .then(function (d) {
+          if (d && d.ok) {
+            form.reset();
+            if (phoneUI) phoneUI.clearError();
+            say(okMsg);
+          } else if (d && d.status === 429) {
+            say(busyMsg, 'mailto:' + to);
+          } else {
+            say(failMsg, 'mailto:' + to);
+          }
         })
         .catch(function () {
-          window.location.href = mailto(v);
-          say(failMsg);
+          say(failMsg, 'mailto:' + to);
         })
         .then(done, done);
     });
   }
+
   /* device tilt ---------------------------------------------------- */
   var stage = doc.querySelector('[data-tilt]');
   if (stage && !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -241,24 +530,37 @@
   var cform = doc.getElementById('cform');
   if (cform) {
     var cstatus = doc.getElementById('cstatus');
+    var cerr = doc.getElementById('cerr');
     var cbtn = cform.querySelector('button[type="submit"]');
     var clabel = cbtn ? cbtn.textContent : 'Send';
     var cok = cform.getAttribute('data-ok') || 'Sent.';
     var cfail = cform.getAttribute('data-fail') || 'Failed.';
-    var csending = cform.getAttribute('data-sending') || 'Sending…';
+    var cbusy = cform.getAttribute('data-busy') || cfail;
     var cfallback = cform.getAttribute('data-fallback') || '';
     var cmail = cform.getAttribute('data-email') || 'hello@ctrl-x.tech';
+    var cmsgs = {
+      missing: cform.getAttribute('data-err-missing') || '',
+      short: cform.getAttribute('data-err-short') || '',
+      long: cform.getAttribute('data-err-long') || ''
+    };
+    var cphoneRoot = cform.querySelector('[data-cc]');
+    var cphoneUI = cphoneRoot ? phoneField(cphoneRoot, cerr) : null;
 
     var csay = function (msg, link) {
       if (!cstatus) return;
       cstatus.textContent = msg;
       if (link) {
         var a = doc.createElement('a');
-        a.href = cform.getAttribute('data-mailto') || ('mailto:' + cmail);
+        a.href = cform.getAttribute('data-mailto') || 'mailto:' + cmail;
         a.textContent = ' ' + cmail;
         cstatus.appendChild(a);
       }
       cstatus.hidden = false;
+    };
+
+    var cphoneMsg = function (p) {
+      var tpl = p.err === 'missing' ? cmsgs.missing : p.err === 'short' ? cmsgs.short : cmsgs.long;
+      return String(tpl || '').replace('{country}', ccName(p.country) + ' (+' + p.country.dial + ')');
     };
 
     cform.addEventListener('submit', function (e) {
@@ -266,14 +568,21 @@
       var fd = new FormData(cform);
       var get = function (k) { return (fd.get(k) || '').toString().trim(); };
       if (get('website')) return; // honeypot
-      if (!get('name') || !get('phone')) {
-        var miss = cform.querySelector(!get('name') ? 'input[name="name"]' : 'input[name="phone"]');
+      if (cphoneUI) cphoneUI.clearError();
+      if (!get('name')) {
+        var miss = cform.querySelector('input[name="name"]');
         if (miss) miss.focus();
+        return;
+      }
+      var cp = composePhone(cphoneUI ? cphoneUI.country() : ccByIso(CC_DEFAULT) || CC[0], get('phone'));
+      if (cp.err) {
+        if (cphoneUI) cphoneUI.showError(cphoneMsg(cp));
+        else csay(cfail);
         return;
       }
       var payload = {
         name: get('name'),
-        phone: get('phone'),
+        phone: cp.full,
         email: get('email'),
         business: get('business'),
         topic: get('topic'),
@@ -282,17 +591,25 @@
         page: location.pathname
       };
       if (cbtn) { cbtn.disabled = true; }
-      csay(csending);
+      csay(cform.getAttribute('data-sending') || 'Sending…');
       fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       })
-        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (r) {
+          return r
+            .json()
+            .catch(function () { return {}; })
+            .then(function (d) { d = d || {}; d.status = r.status; return d; });
+        })
         .then(function (d) {
           if (d && d.ok) {
             cform.reset();
+            if (cphoneUI) cphoneUI.clearError();
             csay(cok);
+          } else if (d && d.status === 429) {
+            csay(cbusy + ' ' + cfallback, true);
           } else {
             csay(cfail + ' ' + cfallback, true);
           }

@@ -902,6 +902,157 @@ button {
   background: var(--ink-2);
   color: var(--text);
 }
+
+/* country code picker: the first thing in the phone field ---------- */
+.f-tel {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px;
+  min-height: 100%;
+  background: rgba(244, 242, 237, 0.06);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s, background 0.2s;
+}
+.cc-btn:hover,
+.f-tel.is-open .cc-btn {
+  border-color: rgba(244, 242, 237, 0.24);
+  background: rgba(244, 242, 237, 0.09);
+}
+.cc-btn:focus-visible {
+  outline: none;
+  border-color: var(--red);
+}
+.f-tel.has-err .cc-btn,
+.f-tel.has-err input[name='phone'] {
+  border-color: var(--red);
+}
+.cc-flag {
+  font-size: 1.2em;
+  line-height: 1;
+}
+.cc-dial {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+.cc-caret {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--muted);
+  margin-inline-start: 1px;
+}
+.cc-pop {
+  position: absolute;
+  z-index: 120;
+  inset-inline-start: 0;
+  top: calc(100% + 6px);
+  width: min(340px, calc(100vw - 48px));
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+.cc-pop[hidden] {
+  display: none;
+}
+.f .cc-search,
+.cc-search {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(244, 242, 237, 0.05);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  appearance: none;
+}
+.cc-search::placeholder {
+  color: var(--muted);
+}
+.cc-search:focus {
+  outline: none;
+  border-color: var(--red);
+}
+.cc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 262px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.cc-item {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  color: var(--text);
+}
+.cc-item.is-active,
+.cc-item:hover {
+  background: rgba(244, 242, 237, 0.08);
+}
+.cc-item.is-on {
+  background: rgba(226, 75, 42, 0.14);
+}
+.cc-i-flag {
+  font-size: 1.15em;
+  line-height: 1;
+}
+.cc-i-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cc-i-dial {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.cc-i-iso {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  opacity: 0.75;
+}
+.cc-none {
+  padding: 12px 10px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.f-err {
+  margin: -4px 0 0;
+  color: var(--red);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: start;
+}
 .hp {
   position: absolute;
   width: 1px;

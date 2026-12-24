@@ -780,6 +780,63 @@ const C = {
 /* ------------------------------------------------------------------ */
 /* Page                                                               */
 /* ------------------------------------------------------------------ */
+/* Phone field copy: the country-code list, and the field-level messages.
+   The message a visitor sees when a number does not fit the country they picked
+   stays in the field, never in the send-failure line. */
+const PHONE_I18N = {
+  en: {
+    country: 'Country code',
+    searchCountry: 'Search a country or a code',
+    noCountry: 'No country matches that.',
+    missing: 'Add a phone or WhatsApp number.',
+    short: 'That number is too short for {country}. Add the rest of it.',
+    long: 'That number is too long for {country}. Check the digits.',
+    busy: 'Too many messages from this connection just now. Try again in a few minutes, or write to hello@ctrl-x.tech.',
+    failed: 'That did not go through. Try again in a minute.',
+    fallback: 'If it keeps failing, write to hello@ctrl-x.tech.',
+  },
+  ar: {
+    country: 'كود الدولة',
+    searchCountry: 'ابحث عن دولة أو كود',
+    noCountry: 'لا توجد دولة مطابقة.',
+    missing: 'أضف رقم هاتف أو واتساب.',
+    short: 'هذا الرقم أقصر من أرقام {country}. أكمل بقية الرقم.',
+    long: 'هذا الرقم أطول من أرقام {country}. تحقق من الأرقام.',
+    busy: 'وصلتنا رسائل كثيرة من هذا الاتصال الآن. جرّب بعد دقائق، أو اكتب إلى hello@ctrl-x.tech.',
+    failed: 'لم تصل الرسالة. جرّب مرة أخرى بعد دقيقة.',
+    fallback: 'إن تكرر ذلك، اكتب إلى hello@ctrl-x.tech.',
+  },
+  'ar-EG': {
+    country: 'كود البلد',
+    searchCountry: 'دور على بلد أو كود',
+    noCountry: 'مفيش بلد بالاسم ده.',
+    missing: 'اكتب رقم موبايل أو واتساب.',
+    short: 'الرقم ده أقصر من أرقام {country}. كمّل باقي الرقم.',
+    long: 'الرقم ده أطول من أرقام {country}. راجع الأرقام.',
+    busy: 'وصلتنا رسايل كتير من الاتصال ده دلوقتي. جرّب بعد شوية، أو اكتب على hello@ctrl-x.tech.',
+    failed: 'الرسالة ما اتبعتش. جرّب تاني بعد دقيقة.',
+    fallback: 'لو فضلت مش راضية تتبعت، اكتب على hello@ctrl-x.tech.',
+  },
+};
+
+/* Applied to both forms in every language, so no copy lives in two places. */
+for (const lang of Object.keys(C)) {
+  const p = PHONE_I18N[lang] || PHONE_I18N.en;
+  for (const box of [C[lang].contact, C[lang].contactPage]) {
+    box.fields = Object.assign({}, box.fields, {
+      country: p.country,
+      searchCountry: p.searchCountry,
+      noCountry: p.noCountry,
+    });
+    box.errMissing = p.missing;
+    box.errShort = p.short;
+    box.errLong = p.long;
+    box.busy = p.busy;
+    box.failed = p.failed;
+    box.fallback = p.fallback;
+  }
+}
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /* ------------------------------------------------------------------ */
@@ -1190,7 +1247,7 @@ function page(t) {
         <a class="pill-btn pill-btn-solid pill-btn-wide" href="mailto:${mailtoHref(t.lang)}">${SITE.email} <span class="arr" aria-hidden="true">↗</span></a>
         <hr class="talk-rule">
         <h2 class="form-title">${redLast(t.contact.title)}</h2>
-        <form class="form" id="form" data-email="${SITE.email}" data-mailto="mailto:${mailtoHref(t.lang)}" data-ok="${esc(t.contact.sent)}" data-fail="${esc(t.contact.failed)}" data-sending="${esc(t.contact.sending)}" novalidate>
+        <form class="form" id="form" data-email="${SITE.email}" data-mailto="mailto:${mailtoHref(t.lang)}" data-ok="${esc(t.contact.sent)}" data-fail="${esc(t.contact.failed)}" data-fallback="${esc(t.contact.fallback)}" data-busy="${esc(t.contact.busy)}" data-err-missing="${esc(t.contact.errMissing)}" data-err-short="${esc(t.contact.errShort)}" data-err-long="${esc(t.contact.errLong)}" data-sending="${esc(t.contact.sending)}" novalidate>
         <div class="f-row">
           <label class="f">
             <input type="text" name="name" placeholder="${esc(t.contact.fields.name)}" autocomplete="name" required aria-label="${esc(t.contact.fields.name)}">
@@ -1200,13 +1257,23 @@ function page(t) {
           </label>
         </div>
         <div class="f-row">
-          <label class="f">
+          <div class="f f-tel" data-cc>
+            <button class="cc-btn" type="button" data-cc-btn aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(t.contact.fields.country)}">
+              <span class="cc-flag" data-cc-flag aria-hidden="true">&#127466;&#127468;</span>
+              <span class="cc-dial" data-cc-dial dir="ltr">+20</span>
+              <span class="cc-caret" aria-hidden="true"></span>
+            </button>
             <input type="tel" name="phone" placeholder="${esc(t.contact.fields.phone)}" inputmode="tel" autocomplete="tel" required aria-label="${esc(t.contact.fields.phone)}">
-          </label>
+            <div class="cc-pop" data-cc-pop hidden>
+              <input type="search" class="cc-search" data-cc-search placeholder="${esc(t.contact.fields.searchCountry)}" aria-label="${esc(t.contact.fields.searchCountry)}" autocomplete="off" spellcheck="false">
+              <ul class="cc-list" data-cc-list role="listbox" aria-label="${esc(t.contact.fields.country)}" data-empty="${esc(t.contact.fields.noCountry)}"></ul>
+            </div>
+          </div>
           <label class="f">
             <select name="need" aria-label="${esc(t.contact.fields.need)}">${options}</select>
           </label>
         </div>
+        <p class="f-err" id="ferr" role="alert" hidden></p>
         <label class="f">
           <textarea name="message" rows="4" placeholder="${esc(t.contact.fields.message)}" aria-label="${esc(t.contact.fields.message)}"></textarea>
         </label>
@@ -1579,15 +1646,27 @@ function contactPage(t) {
     </div>
 
     <div class="cp-grid">
-      <form class="cp-form" id="cform" data-mailto="mailto:${mailtoHref(t.lang)}" data-ok="${esc(cp.sent)}" data-fail="${esc(cp.failed)}" data-sending="${esc(cp.sending)}" data-fallback="${esc(cp.fallback)}" data-email="${SITE.email}" novalidate>
+      <form class="cp-form" id="cform" data-mailto="mailto:${mailtoHref(t.lang)}" data-ok="${esc(cp.sent)}" data-fail="${esc(cp.failed)}" data-sending="${esc(cp.sending)}" data-fallback="${esc(cp.fallback)}" data-busy="${esc(cp.busy)}" data-err-missing="${esc(cp.errMissing)}" data-err-short="${esc(cp.errShort)}" data-err-long="${esc(cp.errLong)}" data-email="${SITE.email}" novalidate>
         <fieldset class="cp-chips">
           <legend>${esc(cp.chipsLabel)}</legend>
             ${chips}
         </fieldset>
         <div class="f-row">
           <label class="f"><input type="text" name="name" placeholder="${esc(cp.fields.name)}" autocomplete="name" required aria-label="${esc(cp.fields.name)}"></label>
-          <label class="f"><input type="tel" name="phone" placeholder="${esc(cp.fields.phone)}" inputmode="tel" autocomplete="tel" required aria-label="${esc(cp.fields.phone)}"></label>
+          <div class="f f-tel" data-cc>
+            <button class="cc-btn" type="button" data-cc-btn aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(cp.fields.country)}">
+              <span class="cc-flag" data-cc-flag aria-hidden="true">&#127466;&#127468;</span>
+              <span class="cc-dial" data-cc-dial dir="ltr">+20</span>
+              <span class="cc-caret" aria-hidden="true"></span>
+            </button>
+            <input type="tel" name="phone" placeholder="${esc(cp.fields.phone)}" inputmode="tel" autocomplete="tel" required aria-label="${esc(cp.fields.phone)}">
+            <div class="cc-pop" data-cc-pop hidden>
+              <input type="search" class="cc-search" data-cc-search placeholder="${esc(cp.fields.searchCountry)}" aria-label="${esc(cp.fields.searchCountry)}" autocomplete="off" spellcheck="false">
+              <ul class="cc-list" data-cc-list role="listbox" aria-label="${esc(cp.fields.country)}" data-empty="${esc(cp.fields.noCountry)}"></ul>
+            </div>
+          </div>
         </div>
+        <p class="f-err" id="cerr" role="alert" hidden></p>
         <div class="f-row">
           <label class="f"><input type="email" name="email" placeholder="${esc(cp.fields.email)}" autocomplete="email" aria-label="${esc(cp.fields.email)}"></label>
           <label class="f"><input type="text" name="business" placeholder="${esc(cp.fields.business)}" autocomplete="organization" aria-label="${esc(cp.fields.business)}"></label>
