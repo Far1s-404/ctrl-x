@@ -156,7 +156,7 @@
     return { full: '+' + c.dial + nat, country: c };
   };
 
-  var phoneField = function (root, errEl) {
+  var phoneField = function (root, errEl, onCountry) {
     var btn = root.querySelector('[data-cc-btn]');
     var flagEl = root.querySelector('[data-cc-flag]');
     var dialEl = root.querySelector('[data-cc-dial]');
@@ -176,6 +176,7 @@
       dialEl.textContent = '+' + current.dial;
       btn.setAttribute('aria-label', ccName(current) + ' +' + current.dial);
       if (input) input.setAttribute('data-dial', current.dial);
+      if (onCountry) onCountry(current);
     };
 
     var render = function () {
@@ -325,6 +326,57 @@
     };
   };
 
+  /* budget: the bands follow the country picked in the phone field ---- */
+  var MONEY = window.CX_MONEY || null;
+  var budgetLang = (function () {
+    var l = html.getAttribute('lang') || 'en';
+    return l === 'en' ? 'en' : l === 'ar-EG' ? 'ar-EG' : 'ar';
+  })();
+  var num = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  var budgetRows = function (iso) {
+    if (!MONEY || !MONEY.rows) return null;
+    var row = MONEY.rows[iso];
+    if (!row) return null;
+    var sym = ((MONEY.sym[row[0]] || {})[budgetLang === 'en' ? 'en' : 'ar']) || row[0];
+    var gap = /^[$€£¥₹₦₽₩₪₺₴₫฿]$/.test(sym) ? '' : ' ';
+    var a = num(row[1]);
+    var b = num(row[2]);
+    var c = num(row[3]);
+    var fill = function (t) {
+      return t.replace('{A}', sym + gap + a).replace('{B}', sym + gap + b).replace('{C}', sym + gap + c)
+              .replace('{a}', a).replace('{b}', b).replace('{c}', c).replace('{sym}', sym);
+    };
+    return {
+      labels: (MONEY.txt[budgetLang] || MONEY.txt.en).map(fill),
+      values: MONEY.val.map(function (t) {
+        return t.replace('{code}', row[0]).replace('{a}', a).replace('{b}', b).replace('{c}', c);
+      })
+    };
+  };
+  var applyBudget = function (select, iso) {
+    var rows = budgetRows(iso);
+    if (!select || !rows) return;
+    var keep = select.selectedIndex;
+    var frag = doc.createDocumentFragment();
+    var head = doc.createElement('option');
+    head.value = '';
+    head.textContent = (MONEY.head && MONEY.head[budgetLang]) || '';
+    frag.appendChild(head);
+    rows.labels.forEach(function (label, i) {
+      var o = doc.createElement('option');
+      o.value = rows.values[i];
+      o.textContent = label;
+      frag.appendChild(o);
+    });
+    var unsure = doc.createElement('option');
+    unsure.value = 'Not sure yet';
+    unsure.textContent = (MONEY.unsure && MONEY.unsure[budgetLang]) || 'Not sure yet';
+    frag.appendChild(unsure);
+    select.textContent = '';
+    select.appendChild(frag);
+    if (keep > 0) select.selectedIndex = Math.min(keep, rows.labels.length + 1);
+  };
+
   /* contact form --------------------------------------------------- */
   var form = doc.getElementById('form');
   if (form) {
@@ -343,7 +395,8 @@
       long: form.getAttribute('data-err-long') || ''
     };
     var phoneRoot = form.querySelector('[data-cc]');
-    var phoneUI = phoneRoot ? phoneField(phoneRoot, ferr) : null;
+    var budgetSel = form.querySelector('select[name="budget"]');
+    var phoneUI = phoneRoot ? phoneField(phoneRoot, ferr, function (c) { applyBudget(budgetSel, c.iso); }) : null;
 
     var val = function (fd, k) {
       return (fd.get(k) || '').toString().trim();
@@ -545,7 +598,8 @@
       long: cform.getAttribute('data-err-long') || ''
     };
     var cphoneRoot = cform.querySelector('[data-cc]');
-    var cphoneUI = cphoneRoot ? phoneField(cphoneRoot, cerr) : null;
+    var cbudgetSel = cform.querySelector('select[name="budget"]');
+    var cphoneUI = cphoneRoot ? phoneField(cphoneRoot, cerr, function (c) { applyBudget(cbudgetSel, c.iso); }) : null;
 
     var csay = function (msg, link) {
       if (!cstatus) return;

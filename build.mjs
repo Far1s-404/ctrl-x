@@ -42,7 +42,7 @@ const VER = (() => {
       for (let i = 0; i < b.length; i++) { x ^= b[i]; x = Math.imul(x, 0x01000193) >>> 0; }
       return x.toString(16).padStart(8, '0').slice(0, 6);
     };
-    return h('style.css') + h('app.js') + h('work.js');
+    return h('style.css') + h('app.js') + h('work.js') + h('money.json');
   } catch { return String(Date.now()).slice(-8); }
 })();
 
@@ -783,25 +783,67 @@ const C = {
 /* Phone field copy: the country-code list, and the field-level messages.
    The message a visitor sees when a number does not fit the country they picked
    stays in the field, never in the send-failure line. */
-/* Budget ranges: the one place to change them. The value is what the enquiry
-   email prints, so the inbox reads the same whichever language the visitor used. */
-const BUDGET_RANGES = [
-  { value: 'Under EGP 15,000', en: 'Under EGP 15,000', ar: 'أقل من 15 ألف جنيه', eg: 'أقل من 15 ألف' },
-  { value: 'EGP 15,000 - 30,000', en: 'EGP 15,000 - 30,000', ar: 'من 15 إلى 30 ألف جنيه', eg: 'من 15 لـ 30 ألف' },
-  { value: 'EGP 30,000 - 60,000', en: 'EGP 30,000 - 60,000', ar: 'من 30 إلى 60 ألف جنيه', eg: 'من 30 لـ 60 ألف' },
-  { value: 'More than EGP 60,000', en: 'More than EGP 60,000', ar: 'أكثر من 60 ألف جنيه', eg: 'أكتر من 60 ألف' },
-  { value: 'Not sure yet', en: 'Not sure yet', ar: 'لم أحدد بعد', eg: 'لسه مش متأكد' },
-];
+/* Budget: the bands are per country, in that country's own money, sized to what
+   a client there would spend (src/money.json). One row per country:
+   ["USD", 2000, 4000, 8000] reads under 2,000 / 2,000-4,000 / 4,000-8,000 /
+   more than 8,000. Changing a country's bands is a one-line edit there. */
+const MONEY = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'money.json'), 'utf8'));
 const BUDGET_LABEL = {
   en: 'Budget (optional)',
   ar: 'الميزانية (اختياري)',
   'ar-EG': 'الميزانية (اختياري)',
 };
-function budgetOptions(lang) {
-  const key = lang === 'ar' ? 'ar' : lang === 'ar-EG' ? 'eg' : 'en';
-  const head = `<option value="">${esc(BUDGET_LABEL[lang] || BUDGET_LABEL.en)}</option>`;
-  return head + BUDGET_RANGES.map((r) => `<option value="${esc(r.value)}">${esc(r[key])}</option>`).join('');
+/* {A} {B} {C} are the thresholds with the currency, {a} {b} {c} the bare numbers,
+   {sym} the currency's sign. The email column is English with the ISO code, so
+   the inbox reads the same whichever language the visitor used. */
+const BUDGET_TXT = {
+  en: ['Under {A}', '{A} - {b}', '{B} - {c}', 'More than {C}'],
+  ar: ['أقل من {a} {sym}', 'من {a} إلى {b} {sym}', 'من {b} إلى {c} {sym}', 'أكثر من {c} {sym}'],
+  'ar-EG': ['أقل من {a} {sym}', 'من {a} لـ {b} {sym}', 'من {b} لـ {c} {sym}', 'أكتر من {c} {sym}'],
+};
+const BUDGET_VAL = ['Under {code} {a}', '{code} {a} - {b}', '{code} {b} - {c}', 'More than {code} {c}'];
+const BUDGET_UNSURE = { en: 'Not sure yet', ar: 'لم أحدد بعد', 'ar-EG': 'لسه مش متأكد' };
+
+const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+function budgetLabels(iso, lang) {
+  const row = MONEY.countries[iso];
+  if (!row) return null;
+  const sym = ((MONEY.symbols[row[0]] || {})[lang === 'en' ? 'en' : 'ar']) || row[0];
+  const gap = /^[$€£¥₹₦₽₩₪₺₴₫฿]$/.test(sym) ? '' : ' ';
+  const a = num(row[1]);
+  const b = num(row[2]);
+  const c = num(row[3]);
+  const fill = (s) =>
+    s.replace('{A}', sym + gap + a).replace('{B}', sym + gap + b).replace('{C}', sym + gap + c)
+     .replace('{a}', a).replace('{b}', b).replace('{c}', c).replace('{sym}', sym);
+  return (BUDGET_TXT[lang] || BUDGET_TXT.en).map(fill);
 }
+function budgetValues(iso) {
+  const row = MONEY.countries[iso];
+  if (!row) return [];
+  const a = num(row[1]);
+  const b = num(row[2]);
+  const c = num(row[3]);
+  return BUDGET_VAL.map((s) => s.replace('{code}', row[0]).replace('{a}', a).replace('{b}', b).replace('{c}', c));
+}
+/* Egypt is the country the phone field starts on, so the built page ships EGP. */
+function budgetOptions(lang, iso = 'EG') {
+  const head = `<option value="">${esc(BUDGET_LABEL[lang] || BUDGET_LABEL.en)}</option>`;
+  const labels = budgetLabels(iso, lang) || [];
+  const values = budgetValues(iso);
+  const rows = labels.map((l, i) => `<option value="${esc(values[i])}">${esc(l)}</option>`).join('');
+  return head + rows + `<option value="Not sure yet">${esc(BUDGET_UNSURE[lang] || BUDGET_UNSURE.en)}</option>`;
+}
+/* The whole table travels in one cached file, so the select is repainted in the
+   visitor's own money the moment they pick a country, with no round trip. */
+const MONEY_JS = 'window.CX_MONEY=' + JSON.stringify({
+  rows: MONEY.countries,
+  sym: MONEY.symbols,
+  txt: BUDGET_TXT,
+  val: BUDGET_VAL,
+  unsure: BUDGET_UNSURE,
+  head: BUDGET_LABEL,
+}) + ';\n';
 
 const PHONE_I18N = {
   en: {
@@ -1322,6 +1364,7 @@ function page(t) {
   </div>
 </footer>
 
+<script src="/assets/money.js?v=${VER}" defer></script>
 <script src="/assets/app.js?v=${VER}" defer></script>
 </body>
 </html>
@@ -1725,6 +1768,7 @@ function contactPage(t) {
     </div>
   </div>
 </footer>
+<script src="/assets/money.js?v=${VER}" defer></script>
 <script src="/assets/app.js?v=${VER}" defer></script>
 </body>
 </html>
@@ -1775,6 +1819,7 @@ if (fs.existsSync(path.join(ROOT, 'sites', 'films'))) {
 copyDir(path.join(ROOT, 'src', 'shots'), path.join(DIST, 'assets', 'shots'));
 fs.copyFileSync(path.join(ROOT, 'src', 'style.css'), path.join(DIST, 'assets', 'style.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'app.js'), path.join(DIST, 'assets', 'app.js'));
+fs.writeFileSync(path.join(DIST, 'assets', 'money.js'), MONEY_JS);
 fs.copyFileSync(path.join(ROOT, 'src', 'work.js'), path.join(DIST, 'assets', 'work.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'favicon.svg'), path.join(DIST, 'favicon.svg'));
 for (const f of ['favicon.ico', 'favicon-32.png', 'favicon-48.png', 'favicon-96.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'site.webmanifest', 'og-hero-en.png', 'og-hero-ar.png', 'og-hero-ar-eg.png']) {
