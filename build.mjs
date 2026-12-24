@@ -783,6 +783,26 @@ const C = {
 /* Phone field copy: the country-code list, and the field-level messages.
    The message a visitor sees when a number does not fit the country they picked
    stays in the field, never in the send-failure line. */
+/* Budget ranges: the one place to change them. The value is what the enquiry
+   email prints, so the inbox reads the same whichever language the visitor used. */
+const BUDGET_RANGES = [
+  { value: 'Under EGP 15,000', en: 'Under EGP 15,000', ar: 'أقل من 15 ألف جنيه', eg: 'أقل من 15 ألف' },
+  { value: 'EGP 15,000 - 30,000', en: 'EGP 15,000 - 30,000', ar: 'من 15 إلى 30 ألف جنيه', eg: 'من 15 لـ 30 ألف' },
+  { value: 'EGP 30,000 - 60,000', en: 'EGP 30,000 - 60,000', ar: 'من 30 إلى 60 ألف جنيه', eg: 'من 30 لـ 60 ألف' },
+  { value: 'More than EGP 60,000', en: 'More than EGP 60,000', ar: 'أكثر من 60 ألف جنيه', eg: 'أكتر من 60 ألف' },
+  { value: 'Not sure yet', en: 'Not sure yet', ar: 'لم أحدد بعد', eg: 'لسه مش متأكد' },
+];
+const BUDGET_LABEL = {
+  en: 'Budget (optional)',
+  ar: 'الميزانية (اختياري)',
+  'ar-EG': 'الميزانية (اختياري)',
+};
+function budgetOptions(lang) {
+  const key = lang === 'ar' ? 'ar' : lang === 'ar-EG' ? 'eg' : 'en';
+  const head = `<option value="">${esc(BUDGET_LABEL[lang] || BUDGET_LABEL.en)}</option>`;
+  return head + BUDGET_RANGES.map((r) => `<option value="${esc(r.value)}">${esc(r[key])}</option>`).join('');
+}
+
 const PHONE_I18N = {
   en: {
     country: 'Country code',
@@ -827,6 +847,7 @@ for (const lang of Object.keys(C)) {
       country: p.country,
       searchCountry: p.searchCountry,
       noCountry: p.noCountry,
+      budget: BUDGET_LABEL[lang] || BUDGET_LABEL.en,
     });
     box.errMissing = p.missing;
     box.errShort = p.short;
@@ -1275,6 +1296,9 @@ function page(t) {
         </div>
         <p class="f-err" id="ferr" role="alert" hidden></p>
         <label class="f">
+          <select name="budget" aria-label="${esc(t.contact.fields.budget)}">${budgetOptions(t.lang)}</select>
+        </label>
+        <label class="f">
           <textarea name="message" rows="4" placeholder="${esc(t.contact.fields.message)}" aria-label="${esc(t.contact.fields.message)}"></textarea>
         </label>
         <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1667,6 +1691,7 @@ function contactPage(t) {
           </div>
         </div>
         <p class="f-err" id="cerr" role="alert" hidden></p>
+        <label class="f"><select name="budget" aria-label="${esc(cp.fields.budget)}">${budgetOptions(t.lang)}</select></label>
         <div class="f-row">
           <label class="f"><input type="email" name="email" placeholder="${esc(cp.fields.email)}" autocomplete="email" aria-label="${esc(cp.fields.email)}"></label>
           <label class="f"><input type="text" name="business" placeholder="${esc(cp.fields.business)}" autocomplete="organization" aria-label="${esc(cp.fields.business)}"></label>

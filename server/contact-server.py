@@ -26,7 +26,7 @@ FROM = "Ctrl-X site <hello@ctrl-x.tech>"
 ENVELOPE = "bounce@forms.ctrl-x.tech"
 MX_HOSTS = ["route1.mx.cloudflare.net", "route2.mx.cloudflare.net", "route3.mx.cloudflare.net"]
 MAX_BYTES = 64 * 1024
-FIELDS = ("name", "phone", "email", "business", "topic", "message", "lang", "page")
+FIELDS = ("name", "phone", "email", "business", "topic", "budget", "message", "lang", "page")
 
 _hits = {}
 
@@ -59,6 +59,7 @@ def send_mail(lead):
         f"Email:    {lead['email'] or '-'}",
         f"Business: {lead['business'] or '-'}",
         f"Topic:    {lead['topic'] or '-'}",
+        f"Budget:   {lead.get('budget') or '-'}",
         f"Language: {lead['lang']}",
         f"Page:     {lead['page']}",
         "",

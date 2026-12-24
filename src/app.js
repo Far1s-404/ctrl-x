@@ -406,6 +406,7 @@
         business: v.business,
         phone: v.phone,
         topic: v.need,
+        budget: val(fd, 'budget'),
         message: v.message,
         lang: v.lang,
       };
@@ -586,6 +587,7 @@
         email: get('email'),
         business: get('business'),
         topic: get('topic'),
+        budget: get('budget'),
         message: get('message'),
         lang: isRTL ? 'ar' : 'en',
         page: location.pathname
